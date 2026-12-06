@@ -770,6 +770,10 @@ html[data-theme="light"] .library {
   color: #f5f9f8;
   box-shadow: 2px 5px 12px #0004;
 }
+// The theme sets a color on spans, so the cover text needs an explicit color.
+.library-cover-fallback > span {
+  color: #f5f9f8;
+}
 .library-cover-series {
   font-size: clamp(0.48rem, 1vw, 0.6rem);
   letter-spacing: 0.06em;
