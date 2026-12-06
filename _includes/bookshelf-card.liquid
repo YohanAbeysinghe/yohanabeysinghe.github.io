@@ -6,7 +6,7 @@
       <span class="library-cover-fallback-author">{{ book.authors | escape }}</span>
     </div>
     {% if book.cover %}
-      <img src="{{ book.cover | relative_url | escape }}" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">
+      <img src="{{ book.cover | relative_url | escape }}" alt="" loading="lazy" decoding="async" onload="this.previousElementSibling.hidden=true" onerror="this.hidden=true">
     {% endif %}
   </div>
   <div class="library-book-info">
