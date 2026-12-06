@@ -1,0 +1,79 @@
+# Add a book with a title, authors, and one or more subjects from the list below.
+# Optional: cover_isbn points to a representative edition on Open Library.
+subjects:
+  - Mathematics
+  - Probability & Statistics
+  - AI & Machine Learning
+  - Robotics & Control
+  - Computing & Signal Processing
+  - Chess
+books:
+  - title: An Introduction to Statistical Learning
+    authors: Gareth James, Daniela Witten, Trevor Hastie and Robert Tibshirani
+    subjects: [Probability & Statistics, AI & Machine Learning]
+  - title: Robot Dynamics and Control
+    authors: Mark W. Spong and M. Vidyasagar
+    subjects: [Robotics & Control]
+  - title: Probability and Stochastic Processes for Engineers
+    authors: Carl W. Helstrom
+    subjects: [Probability & Statistics]
+  - title: My 60 Memorable Games
+    authors: Bobby Fischer
+    subjects: [Chess]
+  - title: Elements of Information Theory
+    authors: Thomas M. Cover and Joy A. Thomas
+    subjects: [Computing & Signal Processing, Probability & Statistics]
+    cover_isbn: '9780471241959'
+  - title: 'Reinforcement Learning: An Introduction'
+    authors: Richard S. Sutton and Andrew G. Barto
+    subjects: [AI & Machine Learning, Robotics & Control]
+    cover_isbn: '9780262039246'
+  - title: Real Mathematical Analysis
+    authors: Charles C. Pugh
+    subjects: [Mathematics]
+  - title: Probability and Random Processes
+    authors: Geoffrey Grimmett and David Stirzaker
+    subjects: [Probability & Statistics]
+  - title: Perturbation Theory for Linear Operators
+    authors: Tosio Kato
+    subjects: [Mathematics]
+  - title: Level Set Methods and Dynamic Implicit Surfaces
+    authors: Stanley Osher and Ronald Fedkiw
+    subjects: [Mathematics, Computing & Signal Processing]
+  - title: Combinatorics
+    authors: Béla Bollobás
+    subjects: [Mathematics]
+  - title: Problem-Solving Strategies
+    authors: Arthur Engel
+    subjects: [Mathematics]
+  - title: Stochastic Differential Equations
+    authors: Bernt Øksendal
+    subjects: [Mathematics, Probability & Statistics]
+  - title: Ideals, Varieties, and Algorithms
+    authors: David Cox, John Little and Donal O’Shea
+    subjects: [Mathematics, Computing & Signal Processing]
+  - title: A First Course in Stochastic Processes
+    authors: Samuel Karlin and Howard M. Taylor
+    subjects: [Probability & Statistics]
+  - title: Elementary Differential Geometry
+    authors: Andrew Pressley
+    subjects: [Mathematics]
+  - title: A Comprehensive Introduction to Differential Geometry, Volume II
+    authors: Michael Spivak
+    subjects: [Mathematics]
+  - title: 'Numerical Methods for Differential Equations: A Computational Approach'
+    authors: J. R. Dormand
+    subjects: [Mathematics, Computing & Signal Processing]
+  - title: 'Scientific Computing and Differential Equations: An Introduction to Numerical Methods'
+    authors: Gene H. Golub and James M. Ortega
+    subjects: [Mathematics, Computing & Signal Processing]
+  - title: Geometric Methods and Applications for Computer Science and Engineering
+    authors: Jean Gallier
+    subjects: [Mathematics, Computing & Signal Processing]
+  - title: Nonlinear Dynamics and Chaos
+    authors: Steven H. Strogatz
+    subjects: [Mathematics, Robotics & Control]
+    cover_isbn: '9781584884880'
+  - title: Signals & Systems
+    authors: Alan V. Oppenheim, Alan S. Willsky and S. Hamid Nawab
+    subjects: [Computing & Signal Processing]
