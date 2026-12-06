@@ -19,9 +19,7 @@ latest_posts:
 
 <h2 class="intro-heading">About</h2>
 
-I am a second year Ph.D. student in Electrical and Computer Engineering at the [University of Maryland](https://ece.umd.edu/), working in [GAMMA Robotics](https://umd-gamma-robotics.github.io/index.html) under the supervision of [Prof. Dinesh Manocha](https://www.cs.umd.edu/people/dmanocha/). My research lies at the intersection of robotics, computer vision, and machine learning.
-
-I study how robots can learn from visual experience to understand and navigate complex environments, with a focus on vision-language-action models and geometry-aware planning. I also work on multimodal video understanding and counterfactual reasoning, exploring whether vision-language models respond to visual changes or rely on memorized information.
+I am a second-year Ph.D. student in Electrical and Computer Engineering at the [University of Maryland](https://ece.umd.edu/), working with [Prof. Dinesh Manocha](https://www.cs.umd.edu/people/dmanocha/) in [GAMMA Robotics](https://umd-gamma-robotics.github.io/index.html). My research lies at the intersection of robotics, computer vision, and machine learning. I study how robots learn from visual experience to understand and navigate complex environments, focusing on vision-language-action models and geometry-aware planning. I also work on multimodal video understanding and counterfactual reasoning, studying whether vision-language models respond to visual changes or rely on memorized information.
 
 Before joining UMD, I was a Research Associate at the [Mohamed bin Zayed University of Artificial Intelligence](https://mbzuai.ac.ae/), working with [Dr. Salman Khan](https://salman-h-khan.github.io/) on air pollution forecasting, with a first-author publication in [_npj Clean Air_](https://www.nature.com/articles/s44407-026-00076-3). I also completed a research internship at the [University of Sydney](https://www.sydney.edu.au/) on protein structure prediction. I received my B.Sc. (Hons) in Electronics and Telecommunication Engineering from the [University of Moratuwa](https://uom.lk/), Sri Lanka, graduating with First Class Honours.
 
