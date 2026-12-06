@@ -1,5 +1,6 @@
-# Add a book with a title, authors, and one or more subjects from the list below.
-# Optional: cover_isbn points to a representative edition on Open Library.
+# Add a title, authors, and one or more subjects from the list below.
+# Optional: cover is a local image path; cover_source records its provenance.
+# Set status: currently_studying only for books you explicitly want in that section.
 subjects:
   - Mathematics
   - Probability & Statistics
@@ -11,69 +12,104 @@ books:
   - title: An Introduction to Statistical Learning
     authors: Gareth James, Daniela Witten, Trevor Hastie and Robert Tibshirani
     subjects: [Probability & Statistics, AI & Machine Learning]
+    cover: /assets/img/bookshelf/statistical-learning.jpg
+    cover_source: https://covers.openlibrary.org/b/isbn/9781071614174-L.jpg
   - title: Robot Dynamics and Control
     authors: Mark W. Spong and M. Vidyasagar
     subjects: [Robotics & Control]
+    cover: /assets/img/bookshelf/robot-dynamics.jpg
+    cover_source: https://covers.openlibrary.org/b/id/1249110-L.jpg
   - title: Probability and Stochastic Processes for Engineers
     authors: Carl W. Helstrom
     subjects: [Probability & Statistics]
   - title: My 60 Memorable Games
     authors: Bobby Fischer
     subjects: [Chess]
+    cover: /assets/img/bookshelf/fischer-games.jpg
+    cover_source: https://covers.openlibrary.org/b/id/3364419-L.jpg
   - title: Elements of Information Theory
     authors: Thomas M. Cover and Joy A. Thomas
     subjects: [Computing & Signal Processing, Probability & Statistics]
-    cover_isbn: '9780471241959'
+    cover: /assets/img/bookshelf/information-theory.jpg
+    cover_source: https://covers.openlibrary.org/b/id/10001004-L.jpg
   - title: 'Reinforcement Learning: An Introduction'
     authors: Richard S. Sutton and Andrew G. Barto
     subjects: [AI & Machine Learning, Robotics & Control]
-    cover_isbn: '9780262039246'
+    cover: /assets/img/bookshelf/reinforcement-learning.jpg
+    cover_source: https://covers.openlibrary.org/b/isbn/9780262039246-L.jpg
   - title: Real Mathematical Analysis
     authors: Charles C. Pugh
     subjects: [Mathematics]
+    cover: /assets/img/bookshelf/real-analysis.jpg
+    cover_source: https://covers.openlibrary.org/b/id/245708-L.jpg
   - title: Probability and Random Processes
     authors: Geoffrey Grimmett and David Stirzaker
     subjects: [Probability & Statistics]
+    cover: /assets/img/bookshelf/probability-random-processes.jpg
+    cover_source: https://covers.openlibrary.org/b/id/1136515-L.jpg
   - title: Perturbation Theory for Linear Operators
     authors: Tosio Kato
     subjects: [Mathematics]
+    cover: /assets/img/bookshelf/perturbation-theory.jpg
+    cover_source: https://covers.openlibrary.org/b/id/2226072-L.jpg
   - title: Level Set Methods and Dynamic Implicit Surfaces
     authors: Stanley Osher and Ronald Fedkiw
     subjects: [Mathematics, Computing & Signal Processing]
+    cover: /assets/img/bookshelf/level-set-methods.jpg
+    cover_source: https://covers.openlibrary.org/b/id/6678860-L.jpg
   - title: Combinatorics
     authors: Béla Bollobás
     subjects: [Mathematics]
   - title: Problem-Solving Strategies
     authors: Arthur Engel
     subjects: [Mathematics]
+    cover: /assets/img/bookshelf/problem-solving-strategies.jpg
+    cover_source: https://covers.openlibrary.org/b/id/246044-L.jpg
   - title: Stochastic Differential Equations
     authors: Bernt Øksendal
     subjects: [Mathematics, Probability & Statistics]
+    cover: /assets/img/bookshelf/stochastic-differential-equations.jpg
+    cover_source: https://covers.openlibrary.org/b/id/1018230-L.jpg
   - title: Ideals, Varieties, and Algorithms
     authors: David Cox, John Little and Donal O’Shea
     subjects: [Mathematics, Computing & Signal Processing]
+    cover: /assets/img/bookshelf/ideals-varieties-algorithms.jpg
+    cover_source: https://covers.openlibrary.org/b/id/245481-L.jpg
   - title: A First Course in Stochastic Processes
     authors: Samuel Karlin and Howard M. Taylor
     subjects: [Probability & Statistics]
+    cover: /assets/img/bookshelf/first-course-stochastic-processes.jpg
+    cover_source: https://covers.openlibrary.org/b/id/79987-L.jpg
   - title: Elementary Differential Geometry
     authors: Andrew Pressley
     subjects: [Mathematics]
+    cover: /assets/img/bookshelf/elementary-differential-geometry.jpg
+    cover_source: https://covers.openlibrary.org/b/id/900031-L.jpg
   - title: A Comprehensive Introduction to Differential Geometry, Volume II
     authors: Michael Spivak
     subjects: [Mathematics]
   - title: 'Numerical Methods for Differential Equations: A Computational Approach'
     authors: J. R. Dormand
     subjects: [Mathematics, Computing & Signal Processing]
+    cover: /assets/img/bookshelf/numerical-methods-dormand.jpg
+    cover_source: https://covers.openlibrary.org/b/id/1599173-L.jpg
   - title: 'Scientific Computing and Differential Equations: An Introduction to Numerical Methods'
     authors: Gene H. Golub and James M. Ortega
     subjects: [Mathematics, Computing & Signal Processing]
+    cover: /assets/img/bookshelf/scientific-computing-golub.jpg
+    cover_source: https://covers.openlibrary.org/b/id/79788-L.jpg
   - title: Geometric Methods and Applications for Computer Science and Engineering
     authors: Jean Gallier
     subjects: [Mathematics, Computing & Signal Processing]
+    cover: /assets/img/bookshelf/geometric-methods-gallier.jpg
+    cover_source: https://covers.openlibrary.org/b/isbn/9781441999603-L.jpg
   - title: Nonlinear Dynamics and Chaos
     authors: Steven H. Strogatz
     subjects: [Mathematics, Robotics & Control]
-    cover_isbn: '9781584884880'
+    cover: /assets/img/bookshelf/nonlinear-dynamics.jpg
+    cover_source: https://covers.openlibrary.org/b/id/135126-L.jpg
   - title: Signals & Systems
     authors: Alan V. Oppenheim, Alan S. Willsky and S. Hamid Nawab
     subjects: [Computing & Signal Processing]
+    cover: /assets/img/bookshelf/signals-and-systems.jpg
+    cover_source: https://covers.openlibrary.org/b/isbn/9780138147570-L.jpg
