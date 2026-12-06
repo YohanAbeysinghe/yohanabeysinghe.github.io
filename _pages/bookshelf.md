@@ -28,7 +28,7 @@ sitemap: false
 
   {% if studying_books.size > 0 %}
     <section class="library-section" data-library-section aria-labelledby="currently-studying">
-      <div class="library-section-title"><h2 id="currently-studying">Currently studying</h2><span>On the desk</span></div>
+      <div class="library-section-title"><h2 id="currently-studying">Currently studying</h2></div>
       <ul class="library-grid">
         {% for book in studying_books %}{% include bookshelf-card.liquid book=book %}{% endfor %}
       </ul>
@@ -36,7 +36,7 @@ sitemap: false
   {% endif %}
   {% if other_books.size > 0 %}
     <section class="library-section" data-library-section aria-labelledby="all-books">
-      <div class="library-section-title"><h2 id="all-books">The collection</h2><span>Books I own</span></div>
+      <div class="library-section-title"><h2 id="all-books">Collection</h2></div>
       <ul class="library-grid">
         {% for book in other_books %}{% include bookshelf-card.liquid book=book %}{% endfor %}
       </ul>
