@@ -57,4 +57,5 @@ Robot Learning & Navigation, Computer Vision, Vision-Language Models, Geometry &
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 0H3.55A3.55 3.55 0 0 0 0 3.55v16.9A3.55 3.55 0 0 0 3.55 24h16.9A3.55 3.55 0 0 0 24 20.45V3.55A3.55 3.55 0 0 0 20.45 0ZM7.1 20.45H3.55V9H7.1ZM5.33 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm15.12 13.02H16.9v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45Z"/></svg>
   </a>
 </nav>
+<p class="contact-email">{{ site.data.socials.email }}</p>
 </section>
