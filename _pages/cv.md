@@ -2,7 +2,6 @@
 layout: page
 title: CV
 permalink: /cv/
-description: Curriculum vitae
 nav: true
 nav_order: 5
 ---
@@ -17,7 +16,3 @@ nav_order: 5
 <noscript><p><a href="{{ cv_url }}">Open the CV PDF</a>.</p></noscript>
 <script defer src="{{ '/assets/vendor/pdfjs/pdf.min.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/cv-viewer.js' | relative_url }}"></script>
-
-For a current overview of my work, see [Publications]({{ '/publications/' | relative_url }}) and [Experience]({{ '/experience/' | relative_url }}).
-
-Contact: [{{ site.data.socials.email }}](mailto:{{ site.data.socials.email }}).
