@@ -22,11 +22,13 @@ books:
   - title: Probability and Stochastic Processes for Engineers
     authors: Carl W. Helstrom
     subjects: [Probability & Statistics]
+    cover: /assets/img/bookshelf/helstrom-probability-second-edition.jpg
+    cover_source: https://covers.openlibrary.org/b/isbn/9780023535710-L.jpg
   - title: My 60 Memorable Games
     authors: Bobby Fischer
     subjects: [Chess]
-    cover: /assets/img/bookshelf/fischer-games.jpg
-    cover_source: https://covers.openlibrary.org/b/id/3364419-L.jpg
+    cover: /assets/img/bookshelf/fischer-batsford.jpg
+    cover_source: https://media.s-bol.com/qxx52rpvL5Wr/792x1200.jpg
   - title: Elements of Information Theory
     authors: Thomas M. Cover and Joy A. Thomas
     subjects: [Computing & Signal Processing, Probability & Statistics]
@@ -40,13 +42,13 @@ books:
   - title: Real Mathematical Analysis
     authors: Charles C. Pugh
     subjects: [Mathematics]
-    cover: /assets/img/bookshelf/real-analysis.jpg
-    cover_source: https://covers.openlibrary.org/b/id/245708-L.jpg
+    cover: /assets/img/bookshelf/real-analysis-second-edition.jpg
+    cover_source: https://covers.openlibrary.org/b/isbn/9783319177700-L.jpg
   - title: Probability and Random Processes
     authors: Geoffrey Grimmett and David Stirzaker
     subjects: [Probability & Statistics]
-    cover: /assets/img/bookshelf/probability-random-processes.jpg
-    cover_source: https://covers.openlibrary.org/b/id/1136515-L.jpg
+    cover: /assets/img/bookshelf/probability-random-processes-second-edition.jpg
+    cover_source: https://covers.openlibrary.org/b/isbn/9780198536666-L.jpg
   - title: Perturbation Theory for Linear Operators
     authors: Tosio Kato
     subjects: [Mathematics]
@@ -60,6 +62,8 @@ books:
   - title: Combinatorics
     authors: Béla Bollobás
     subjects: [Mathematics]
+    cover: /assets/img/bookshelf/combinatorics-cambridge.jpg
+    cover_source: https://covers.openlibrary.org/b/isbn/9780521337038-L.jpg
   - title: Problem-Solving Strategies
     authors: Arthur Engel
     subjects: [Mathematics]
@@ -83,8 +87,8 @@ books:
   - title: Elementary Differential Geometry
     authors: Andrew Pressley
     subjects: [Mathematics]
-    cover: /assets/img/bookshelf/elementary-differential-geometry.jpg
-    cover_source: https://covers.openlibrary.org/b/id/900031-L.jpg
+    cover: /assets/img/bookshelf/elementary-differential-geometry-second-edition.jpg
+    cover_source: https://covers.openlibrary.org/b/isbn/9781848828902-L.jpg
   - title: A Comprehensive Introduction to Differential Geometry, Volume II
     authors: Michael Spivak
     subjects: [Mathematics]
@@ -101,13 +105,13 @@ books:
   - title: Geometric Methods and Applications for Computer Science and Engineering
     authors: Jean Gallier
     subjects: [Mathematics, Computing & Signal Processing]
-    cover: /assets/img/bookshelf/geometric-methods-gallier.jpg
-    cover_source: https://covers.openlibrary.org/b/isbn/9781441999603-L.jpg
+    cover: /assets/img/bookshelf/geometric-methods-first-edition.jpg
+    cover_source: https://covers.openlibrary.org/b/isbn/9780387950440-L.jpg
   - title: Nonlinear Dynamics and Chaos
     authors: Steven H. Strogatz
     subjects: [Mathematics, Robotics & Control]
-    cover: /assets/img/bookshelf/nonlinear-dynamics.jpg
-    cover_source: https://covers.openlibrary.org/b/id/135126-L.jpg
+    cover: /assets/img/bookshelf/nonlinear-dynamics-third-edition.jpg
+    cover_source: https://covers.openlibrary.org/b/isbn/9780367026509-L.jpg
   - title: Signals & Systems
     authors: Alan V. Oppenheim, Alan S. Willsky and S. Hamid Nawab
     subjects: [Computing & Signal Processing]
