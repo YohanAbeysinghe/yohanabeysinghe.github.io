@@ -36,7 +36,7 @@ I won a bronze medal at the 2017 [International Mathematical Olympiad (IMO)](htt
 <section class="home-section" aria-labelledby="interests" markdown="1">
 <h2 id="interests">Interests</h2>
 
-Robot Learning, Robot Navigation, Computer Vision, Vision-Language Models, Counterfactual Reasoning, Vision-Language-Action Models, Geometry, Optimization, Control, Mathematics, Chess, Reading
+Robot Learning & Navigation, Computer Vision, Vision-Language Models, Geometry & Optimization, Control, Mathematics, Chess & Reading
 
 </section>
 
