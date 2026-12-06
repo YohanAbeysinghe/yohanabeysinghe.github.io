@@ -22,8 +22,8 @@ books:
   - title: Probability and Stochastic Processes for Engineers
     authors: Carl W. Helstrom
     subjects: [Probability & Statistics]
-    cover: /assets/img/bookshelf/helstrom-probability-second-edition.jpg
-    cover_source: https://covers.openlibrary.org/b/isbn/9780023535710-L.jpg
+    cover: /assets/img/bookshelf/helstrom-user-cover-restored.jpg
+    cover_source: User-supplied photo, AI-restored
   - title: My 60 Memorable Games
     authors: Bobby Fischer
     subjects: [Chess]
@@ -47,8 +47,8 @@ books:
   - title: Probability and Random Processes
     authors: Geoffrey Grimmett and David Stirzaker
     subjects: [Probability & Statistics]
-    cover: /assets/img/bookshelf/probability-random-processes-second-edition.jpg
-    cover_source: https://covers.openlibrary.org/b/isbn/9780198536666-L.jpg
+    cover: /assets/img/bookshelf/grimmett-user-cover-restored.jpg
+    cover_source: User-supplied photo, AI-restored
   - title: Perturbation Theory for Linear Operators
     authors: Tosio Kato
     subjects: [Mathematics]
@@ -57,8 +57,8 @@ books:
   - title: Level Set Methods and Dynamic Implicit Surfaces
     authors: Stanley Osher and Ronald Fedkiw
     subjects: [Mathematics, Computing & Signal Processing]
-    cover: /assets/img/bookshelf/level-set-methods.jpg
-    cover_source: https://covers.openlibrary.org/b/id/6678860-L.jpg
+    cover: /assets/img/bookshelf/level-set-publisher-cover.jpg
+    cover_source: https://link.springer.com/book/10.1007/b98879
   - title: Combinatorics
     authors: Béla Bollobás
     subjects: [Mathematics]
