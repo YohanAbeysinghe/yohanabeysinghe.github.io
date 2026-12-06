@@ -23,7 +23,7 @@ I am a second-year Ph.D. student in Electrical and Computer Engineering at the [
 
 Previously, I was a Research Associate at [MBZUAI](https://mbzuai.ac.ae/), where I worked with [Dr. Salman Khan](https://salman-h-khan.github.io/) on air pollution forecasting. I also completed a research internship in protein structure prediction at the [University of Sydney](https://www.sydney.edu.au/). I received my B.Sc. (Hons) in Electronics and Telecommunication Engineering from the [University of Moratuwa](https://uom.lk/), graduating with First Class Honours.
 
-I represented Sri Lanka at the [International Mathematical Olympiad](https://www.imo-official.org/results/contestant/25153/), receiving a bronze medal in 2017, and at the International Physics Olympiad. I also received a bronze medal at the [Asia Pacific Mathematics Olympiad](https://www.apmo-official.org/country_report/LKA/2017), a gold medal at the Sri Lankan Physics Olympiad, and the Dean’s Fellowship at UMD.
+I won a bronze medal at the 2017 [International Mathematical Olympiad](https://www.imo-official.org/results/contestant/25153/) and competed in the International Physics Olympiad. I also received a bronze medal at the [Asia Pacific Mathematics Olympiad](https://www.apmo-official.org/country_report/LKA/2017) and an honorable mention at the 2022 International Mathematics Competition for University Students.
 
 </div>
 </div>
