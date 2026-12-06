@@ -1,0 +1,17 @@
+<li class="library-card" data-library-book data-subjects="{{ book.subjects | jsonify | escape }}">
+  <div class="library-cover" aria-hidden="true">
+    <div class="library-cover-fallback">
+      <span class="library-cover-series">The personal library</span>
+      <span class="library-cover-fallback-title">{{ book.title | escape }}</span>
+      <span class="library-cover-fallback-author">{{ book.authors | escape }}</span>
+    </div>
+    {% if book.cover %}
+      <img src="{{ book.cover | relative_url | escape }}" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">
+    {% endif %}
+  </div>
+  <div class="library-book-info">
+    <h3>{{ book.title | escape }}</h3>
+    <p class="library-author">{{ book.authors | escape }}</p>
+    <p class="library-subjects">{{ book.subjects | join: ' · ' | escape }}</p>
+  </div>
+</li>
