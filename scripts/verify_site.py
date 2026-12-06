@@ -78,7 +78,7 @@ def verify():
                 if unquote(url.fragment) not in target_page.ids:
                     errors.append(f"{name}: missing fragment {ref}")
             checked += 1
-        for nav_path in ["/", "/publications/", "/experience/", "/honors/", "/courses/", cv_url]:
+        for nav_path in ["/", "/publications/", "/experience/", "/honors/", "/courses/", "/cv/"]:
             if f'href="{nav_path}"' not in text:
                 errors.append(f"{name}: missing navigation destination {nav_path}")
         for ref in page.refs:
@@ -87,6 +87,12 @@ def verify():
         canonical = f'https://{HOST}/' + (name.removesuffix("index.html"))
         if f'rel="canonical" href="{canonical}"' not in text:
             errors.append(f"{name}: incorrect canonical URL")
+
+    cv_page = (SITE / "cv/index.html").read_text()
+    if f'data-pdf-url="{cv_url}"' not in cv_page or 'id="cv-viewer"' not in cv_page:
+        errors.append("CV page: missing preview or current PDF version")
+    if f'href="{cv_url}"' not in cv_page:
+        errors.append("CV page: missing direct PDF link")
 
     if parsed.get("publications/index.html") and set(parsed["publications/index.html"].articles) != set(SELECTED):
         errors.append("Publications page is missing a genuine publication")

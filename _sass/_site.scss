@@ -525,6 +525,15 @@ body {
   padding: 0.7rem 1rem;
   font-weight: 500;
 }
+.cv-viewer canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--global-divider-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
 .file-type {
   color: var(--global-text-color-light);
   font-size: 0.8rem;
