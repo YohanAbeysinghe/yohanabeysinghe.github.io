@@ -90,6 +90,29 @@ def verify():
 
     if parsed.get("publications/index.html") and set(parsed["publications/index.html"].articles) != set(SELECTED):
         errors.append("Publications page is missing a genuine publication")
+    bookshelf_path = SITE / "bookshelf/index.html"
+    if not bookshelf_path.is_file():
+        errors.append("Missing bookshelf page")
+    else:
+        bookshelf = bookshelf_path.read_text()
+        head = bookshelf.split("</head>", 1)[0]
+        if not re.search(r'<meta\s+name="robots"\s+content="noindex(?:,\s*follow)?"\s*/?>', head, re.I):
+            errors.append("Bookshelf: missing noindex in head")
+        bookshelf_page = Page(bookshelf)
+        if bookshelf_page.h1 != 1 or len(bookshelf_page.ids) != len(set(bookshelf_page.ids)):
+            errors.append("Bookshelf: expected one h1 and unique IDs")
+        for ref in bookshelf_page.refs:
+            if ref.startswith("#") and ref[1:] not in bookshelf_page.ids:
+                errors.append(f"Bookshelf: missing subject destination {ref}")
+    sitemap = (SITE / "sitemap.xml").read_text()
+    if f"https://{HOST}/bookshelf/" in sitemap:
+        errors.append("Bookshelf must be excluded from the sitemap")
+    for name in PAGES + ["bookshelf/index.html"]:
+        path = SITE / name
+        if path.is_file():
+            navbar = path.read_text().split("</nav>", 1)[0]
+            if 'href="/bookshelf/"' in navbar:
+                errors.append(f"{name}: bookshelf must be excluded from navigation")
     publications = (SITE / "publications/index.html").read_text()
     if f'https://{HOST}/vega_website/' not in publications:
         errors.append("The separately hosted VEGA URL was not preserved")
