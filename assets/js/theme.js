@@ -1,6 +1,6 @@
 // Site override of al_folio_core's theme runtime. Called in <head> before paint.
-// This site uses a two-state switch with dark as the default, rather than system mode.
-const DEFAULT_THEME = "dark";
+// This site uses a two-state switch with light as the default, rather than system mode.
+const DEFAULT_THEME = "light";
 
 function readThemeSetting() {
   try {
