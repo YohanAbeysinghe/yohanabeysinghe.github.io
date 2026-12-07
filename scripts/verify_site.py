@@ -13,7 +13,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "_site"
-PAGES = ["index.html", "publications/index.html", "experience/index.html", "honors/index.html", "courses/index.html", "cv/index.html"]
+PAGES = ["index.html", "publications/index.html", "experience/index.html", "honors/index.html", "courses/index.html", "gallery/index.html", "cv/index.html"]
 SELECTED = ["seneviratne2026vega", "abeysinghe2026syncast", "chowdhury2025magnet", "baliah2026vface"]
 HOST = "yohanabeysinghe.github.io"
 
@@ -78,7 +78,7 @@ def verify():
                 if unquote(url.fragment) not in target_page.ids:
                     errors.append(f"{name}: missing fragment {ref}")
             checked += 1
-        for nav_path in ["/", "/publications/", "/experience/", "/honors/", "/courses/", "/cv/"]:
+        for nav_path in ["/", "/publications/", "/experience/", "/honors/", "/courses/", "/gallery/", "/cv/"]:
             if f'href="{nav_path}"' not in text:
                 errors.append(f"{name}: missing navigation destination {nav_path}")
         for ref in page.refs:
@@ -111,6 +111,8 @@ def verify():
             if ref.startswith("#") and ref[1:] not in bookshelf_page.ids:
                 errors.append(f"Bookshelf: missing subject destination {ref}")
     sitemap = (SITE / "sitemap.xml").read_text()
+    if f"https://{HOST}/gallery/" not in sitemap:
+        errors.append("Gallery must be included in the sitemap")
     if f"https://{HOST}/bookshelf/" in sitemap:
         errors.append("Bookshelf must be excluded from the sitemap")
     for name in PAGES + ["bookshelf/index.html"]:

@@ -1,0 +1,76 @@
+[
+  {
+    "image": "/images/gallery/selection-maryland-day.jpg",
+    "alt": "Visitors watching robot demonstrations on campus",
+    "caption": "Robot demonstrations · Maryland Day",
+    "width": 768,
+    "height": 1024,
+    "focus_y": 76
+  },
+  {
+    "image": "/images/gallery/selection-robot.jpg",
+    "alt": "A robot with its internal components exposed in the lab",
+    "caption": "A closer look at a lab robot",
+    "width": 768,
+    "height": 1024
+  },
+  {
+    "image": "/images/gallery/selection-gamma-dinner.jpg",
+    "alt": "The GAMMA lab group at The Backyard",
+    "caption": "GAMMA lab dinner · University of Maryland",
+    "width": 768,
+    "height": 1024,
+    "focus_y": 60
+  },
+  {
+    "image": "/images/gallery/selection-umd-gate.jpg",
+    "alt": "Yohan Abeysinghe beside the University of Maryland sign",
+    "caption": "The front gate · University of Maryland",
+    "width": 768,
+    "height": 1024,
+    "focus_y": 72
+  },
+  {
+    "image": "/images/gallery/selection-mbzuai-lab.jpg",
+    "alt": "Buildings at the MBZUAI campus in the evening",
+    "caption": "MBZUAI lab",
+    "width": 768,
+    "height": 1024
+  },
+  {
+    "image": "/images/gallery/selection-usyd-hike.jpg",
+    "alt": "A group of University of Sydney lab members in the Blue Mountains",
+    "caption": "University of Sydney lab hike · Blue Mountains",
+    "width": 2048,
+    "height": 1365
+  },
+  {
+    "image": "/images/gallery/selection-ipho-team.jpg",
+    "alt": "International Physics Olympiad team beside an electronics sculpture",
+    "caption": "IPhO team · Tel Aviv University, 2019",
+    "width": 1024,
+    "height": 768
+  },
+  {
+    "image": "/images/gallery/selection-ipho-sphere.jpg",
+    "alt": "A hand holds a glass sphere against a coastal landscape",
+    "caption": "International Physics Olympiad · Israel, 2019",
+    "width": 1086,
+    "height": 724
+  },
+  {
+    "image": "/images/gallery/selection-imo-exam.jpg",
+    "alt": "Participants seated in a Mathematical Olympiad exam hall",
+    "caption": "International Mathematical Olympiad exam hall · 2015",
+    "width": 724,
+    "height": 1086,
+    "focus_y": 32
+  },
+  {
+    "image": "/images/gallery/selection-imo-medal.jpg",
+    "alt": "An International Mathematical Olympiad medal on a Sri Lankan flag",
+    "caption": "Bronze medal · International Mathematical Olympiad, 2017",
+    "width": 504,
+    "height": 284
+  }
+]

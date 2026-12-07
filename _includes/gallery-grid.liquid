@@ -1,0 +1,13 @@
+<div class="photo-gallery">
+  {% for photo in include.photos %}
+    <figure class="photo-gallery-item">
+      <a href="{{ photo.image | relative_url | escape }}" aria-label="View full-size photo: {{ photo.alt | escape }}">
+        <img src="{{ photo.image | replace: '/gallery/', '/gallery/thumbnails/' | relative_url | escape }}"
+             alt="{{ photo.alt | escape }}" width="{{ photo.width }}" height="{{ photo.height }}"
+             {% if photo.focus_y %}style="object-position: 50% {{ photo.focus_y }}%"{% endif %}
+             loading="{{ include.loading }}" decoding="async">
+      </a>
+      <figcaption hidden>{{ photo.caption | escape }}</figcaption>
+    </figure>
+  {% endfor %}
+</div>

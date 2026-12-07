@@ -3,7 +3,7 @@ layout: page
 title: CV
 permalink: /cv/
 nav: true
-nav_order: 5
+nav_order: 6
 ---
 
 {% assign cv_url = site.data.socials.cv_pdf | remove_first: '/' | bust_file_cache | relative_url %}
