@@ -14,7 +14,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "_site"
 PAGES = ["index.html", "publications/index.html", "experience/index.html", "honors/index.html", "courses/index.html", "gallery/index.html", "cv/index.html"]
-SELECTED = ["seneviratne2026vega", "abeysinghe2026syncast", "chowdhury2025magnet", "baliah2026vface"]
+SELECTED = ["abeysinghe2026gearnav", "seneviratne2026vega", "abeysinghe2026syncast", "chowdhury2025magnet", "baliah2026vface"]
 HOST = "yohanabeysinghe.github.io"
 
 
