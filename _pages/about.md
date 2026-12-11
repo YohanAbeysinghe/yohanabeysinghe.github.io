@@ -23,7 +23,7 @@ I am a second-year Ph.D. student in Electrical and Computer Engineering at the [
 
 Previously, I was a Research Associate at [MBZUAI](https://mbzuai.ac.ae/), where I worked with [Dr. Salman Khan](https://salman-h-khan.github.io/) on air pollution forecasting. I also completed a research internship in protein structure prediction at the [University of Sydney](https://www.sydney.edu.au/). I received my B.Sc. (Hons) in Electronics and Telecommunication Engineering from the [University of Moratuwa](https://uom.lk/), graduating with First Class Honours.
 
-I earned an honorable mention while representing Sri Lanka at the 2019 International Physics Olympiad (IPhO) in Tel Aviv. In 2017, I won bronze medals at the [International Mathematical Olympiad (IMO)](https://www.imo-official.org/results/contestant/25153/) and the [Asian Pacific Mathematics Olympiad (APMO)](https://www.apmo-official.org/country_report/LKA/2017). I earned an honorable mention at the 2022 [International Mathematics Competition for University Students (IMC)](https://imc-math.org.uk/?act=results&by=city&onl=0&year=2022).
+In 2017, I won bronze medals at the [Asian Pacific Mathematics Olympiad (APMO)](https://www.apmo-official.org/country_report/LKA/2017) and the [International Mathematical Olympiad (IMO)](https://www.imo-official.org/results/contestant/25153/). I earned an honorable mention while representing Sri Lanka at the 2019 [International Physics Olympiad (IPhO)](https://en-exact-sciences.tau.ac.il/news_physics_olympiad) in Tel Aviv. I also received an honorable mention at the 2022 [International Mathematics Competition for University Students (IMC)](https://imc-math.org.uk/?act=results&by=city&onl=0&year=2022).
 
 </div>
 </div>
