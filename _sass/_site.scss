@@ -463,24 +463,52 @@ body {
   margin: 0 0 0.6rem;
   font-size: 1.4rem;
 }
-.honors-list,
-.coursework-list {
+.honors-list {
   margin: 0;
-  padding-left: 1.2rem;
-  list-style: disc;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--global-divider-color);
+}
+.honors-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 0.75rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--global-divider-color);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+.honor-name {
+  display: block;
+  font-weight: 500;
+}
+.honor-details {
+  display: block;
+  color: var(--global-text-color-light);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.honor-results {
+  padding-block: 0.15rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  text-decoration: underline;
+  white-space: nowrap;
 }
 // Avoid the core theme's .course-list grid; these are plain bullet lists.
 .coursework-list {
   display: block;
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style: disc;
 }
-.honors-list li,
 .coursework-list li {
   margin: 0.35rem 0;
   padding-left: 0.1rem;
   font-size: 0.94rem;
   line-height: 1.6;
 }
-.honor-location,
 .course-term,
 .course-status {
   color: var(--global-text-color-light);
