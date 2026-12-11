@@ -11,17 +11,12 @@ nav_order: 3
 {% for category in categories %}
 <section class="honors-section" aria-labelledby="{{ category.name | slugify }}">
   <h2 id="{{ category.name | slugify }}">{{ category.name }}</h2>
-  <ul class="honors-list" role="list">
+  <ul class="honors-list">
     {% assign awards = category.items | sort: 'year' | reverse %}
     {% for award in awards %}
       <li>
-        <div>
-          <span class="honor-name">{{ award.name | escape }}</span>
-          <span class="honor-details">{{ award.award | escape }} · {{ award.year }}{% if award.location %} · {{ award.location | escape }}{% endif %}</span>
-        </div>
-        {% if award.url %}
-          <a class="honor-results" href="{{ award.url | escape }}" aria-label="Results for {{ award.name | escape }}, {{ award.year }}">Results <span aria-hidden="true">↗</span></a>
-        {% endif %}
+        <strong>{{ award.name | escape }}</strong> —
+        {% if award.url %}<a class="honor-link" href="{{ award.url | escape }}" aria-label="{{ award.award | escape }} results for {{ award.name | escape }}, {{ award.year }}">{{ award.award | escape }}</a>{% else %}{{ award.award | escape }}{% endif %}, {{ award.year }}
       </li>
     {% endfor %}
   </ul>
