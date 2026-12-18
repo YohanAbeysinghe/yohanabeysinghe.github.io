@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7f7f2">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Watch how counterfactual video edits change the answer to the same question. A research project on benchmark exposure in video-language models.">
   <meta property="og:title" content="Seeing or Remembering? · CoVE">
   <meta property="og:description" content="Counterfactual video edits reveal the effects of data contamination on video-language models. Explore synchronized original and edited clips.">
@@ -13,68 +13,115 @@
   <title>Seeing or Remembering? · CoVE</title>
   <link rel="canonical" href="https://yohanabeysinghe.github.io/cove/">
   <link rel="icon" href="assets/mark.png">
-  <link rel="stylesheet" href="site.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans%7CNoto+Sans&amp;display=swap">
+  <link rel="stylesheet" href="site.css?v=2">
+  <script src="site.js?v=2" defer></script>
 </head>
 <body>
-<a href="#main" class="skip">Skip to content</a>
-<header><div class="shell navbar">
-  <a class="brand" href="#main" aria-label="CoVE project home"><span class="mark" aria-hidden="true"></span>CoVE</a>
-  <nav aria-label="Project navigation"><a href="#demos">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Cite</a></nav>
-</div></header>
+<a class="skip" href="#main">Skip to project</a>
+<header class="masthead">
+  <h1>Seeing or Remembering? Counterfactual Video Edits Reveal the Effects of Data Contamination on <span class="keep">Video-LLMs</span></h1>
+  <p class="authors"><span><a href="https://yohanabeysinghe.github.io/">Yohan Abeysinghe</a><sup>1</sup></span>, <span><a href="https://rishieraj.github.io/">Rishie Raj</a><sup>1</sup></span>, <span><a href="https://schowdhury671.github.io/">Sanjoy Chowdhury</a><sup>1</sup></span>, <span><a href="https://shramanpramanick.github.io/">Shraman Pramanick</a><sup>2</sup></span>, <span><a href="https://www.cs.umd.edu/people/dmanocha/">Dinesh Manocha</a><sup>1</sup></span></p>
+  <p class="affiliations"><span><sup>1</sup>University of Maryland, College Park</span>, <span><sup>2</sup>Adobe Systems</span></p>
+  <nav aria-label="Project resources">
+    <a href="assets/seeing-or-remembering.pdf"><span class="symbol paper-icon" aria-hidden="true"></span>Paper</a>
+    <a href="#demos"><span class="symbol play-icon" aria-hidden="true"></span>Videos</a>
+    <a href="#dataset"><span class="symbol data-icon" aria-hidden="true"></span>Dataset</a>
+    <a href="https://github.com/YohanAbeysinghe/seeing-or-remembering"><span class="symbol code-icon" aria-hidden="true">&lt;/&gt;</span>Code</a>
+  </nav>
+</header>
 <main id="main">
-  <section class="hero"><div class="shell hero-grid">
-    <div class="hero-copy">
-      <h1>Seeing or<br><em>Remembering?</em></h1>
-      <p class="subtitle">Counterfactual Video Edits Reveal the Effects of Data Contamination on <span style="white-space:nowrap">Video-LLMs</span></p>
-      <p class="authors"><span>Yohan Abeysinghe<sup>1</sup></span>, <span>Rishie Raj<sup>1</sup></span>, <span>Sanjoy Chowdhury<sup>1</sup></span>, <span>Shraman Pramanick<sup>2</sup></span>, <span>Dinesh Manocha<sup>1</sup></span></p>
-      <p class="affiliations"><span><sup>1</sup> University of Maryland, College Park</span><span><sup>2</sup> Adobe Systems</span></p>
-      <div class="actions"><a class="button primary" href="assets/seeing-or-remembering.pdf"><span class="doc-icon" aria-hidden="true"></span>Read paper</a><a class="button secondary" href="https://github.com/YohanAbeysinghe/seeing-or-remembering"><span class="code-icon" aria-hidden="true">&lt;/&gt;</span>View code</a></div>
-    </div>
-    <figure class="teaser">
-      <div class="teaser-top"><span class="film-icon" aria-hidden="true">▸</span>Object recoloring</div>
-      <h2>What color is his sweater?</h2>
-      <div class="view-labels"><span>Original video</span><span>Edited video</span></div>
-      <video class="hero-video" controls muted playsinline preload="none" poster="assets/sweater.jpg" aria-label="Side-by-side sweater recoloring demonstration. The same speaker wears grey in the original on the left and blue in the edit on the right." src="assets/sweater.mp4"></video>
-      <div class="answer-pair"><div><i class="swatch grey"></i>Grey</div><div><i class="swatch blue"></i>Blue</div></div>
-      <figcaption>Before exposure, the model answers both clips correctly. After training on the original clip and question–answer pair, it answers “Grey” for both.</figcaption>
+  <section class="tldr narrow"><h2>TL;DR</h2>
+    <p>CoVE edits the part of a video that determines the answer to a question. After training on the original examples, video-language models often score higher on familiar clips and lower on their edited counterparts.</p>
+  </section>
+  <section class="band overview" id="method"><div class="column">
+    <h2>CoVE Overview</h2>
+    <figure><a href="assets/editing-pipelines.webp" aria-label="Open the full-size CoVE editing pipeline figure"><img src="assets/editing-pipelines.webp" width="1600" height="784" alt="Four editing pipelines for object removal and recoloring, material change, object addition, and scene-text replacement."></a>
+    <figcaption>CoVE locates the evidence needed to answer a question, edits it, and composites the result back into the scene. We fine-tune on the original video and question–answer pair, then evaluate the same question on both the original and edited videos.</figcaption></figure>
+  </div></section>
+  <section class="column abstract"><h2>Abstract</h2><p>A video-language model can achieve higher accuracy on benchmark questions previously seen during fine-tuning while becoming less accurate when the visual evidence needed to answer them changes. We study this behavior through controlled benchmark exposure and counterfactual video editing. We introduce <strong>CoVE</strong> (Counterfactual Video Editing), a set of workflows for modifying answer-critical objects, appearance, and scene text while aiming to preserve unrelated content. We evaluate models before and after fine-tuning on the original video–question–answer examples, using both the originals and edited counterparts.</p><p>Across six configurations of Qwen3.5, Molmo2, and InternVL3.5, exposure improves performance on original examples but often reduces it on edited counterparts. After ten epochs of exposure, Qwen3.5-9B’s accuracy increases by 29.1 percentage points on original scene-text examples but decreases by 15.5 percentage points on edited counterparts. For Qwen3.5-9B and Qwen3.5-27B, exposure to evaluation questions and answers without the corresponding videos itself reduces edited accuracy by 13.4 and 12.9 percentage points, respectively. These findings show that better benchmark scores do not necessarily mean better understanding of the video.</p></section>
+  <section id="dataset"><h2 class="section-title">Dataset</h2>
+    <div class="band panel"><figure class="column"><a href="assets/semantic-edits.webp" aria-label="Open the full-size examples of the five semantic edit types"><img loading="lazy" width="1600" height="1023" src="assets/semantic-edits.webp" alt="Five examples from the paper: sign location, beanie color, number of blue cubes, number of red cups, and plant-pot material."></a>
+    <figcaption>The semantic evaluation contains <strong>1,609 question–answer pairs</strong>: 1,001 text replacements, 144 object removals, 185 recolorings, 179 object additions and 100 material changes. TempCompass adds 288 segment-reordering pairs, bringing the answer-changing set to 1,897. The paper also reports temporal grounding and answer-option rotation controls.</figcaption></figure></div>
+  </section>
+  <section id="demos"><h2 class="section-title">Qualitative Results of CoVE</h2>
+    <div class="band"><div class="column examples"><article class="example" id="example-sweater">
+    <h3>Example 1 &middot; Object recoloring</h3>
+    <p class="question">What color is his sweater?</p>
+    <figure>
+      <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
+      <video controls muted playsinline preload="none" poster="assets/sweater.jpg" src="assets/sweater.mp4" aria-label="Object recoloring. Original on the left: Grey. Edited on the right: Blue."><a href="assets/sweater.mp4">Download the comparison video</a></video>
+      <div class="answers"><span><span class="sr-only">Original answer: </span>Grey</span><span><span class="sr-only">Edited answer: </span>Blue</span></div>
+      <figcaption><strong>Video-MME-v2.</strong> The speaker’s sweater changes from grey to blue. Before exposure, the model answers correctly on both clips. After fine-tuning on the original video and its question–answer pair, it answers “Grey” on both.</figcaption>
     </figure>
-  </div></section>
-
-  <section class="demos shell block" id="demos" aria-labelledby="demo-title">
-    <div class="section-heading"><div><p class="eyebrow">Video demonstrations</p><h2 id="demo-title">Watch the evidence change.</h2></div><p>Each pair shows the same question with two different visual answers. Play the clips side by side.</p></div>
-    <div class="demo-layout"><div class="demo-list" role="group" aria-label="Choose a video demonstration" id="demo-list"></div>
-      <div class="demo-stage">
-        <div class="stage-meta"><span id="demo-kind"></span><span id="demo-source"></span></div>
-        <h3 id="demo-question" aria-live="polite"></h3>
-        <div class="view-labels"><span>Original video</span><span>Edited video</span></div>
-        <video id="demo-video" controls playsinline muted preload="none"></video>
-        <div class="stage-answers"><div><small>Original answer</small><strong id="answer-original"></strong></div><div><small>Edited answer</small><strong id="answer-edited"></strong></div></div>
-        <p class="demo-note" id="demo-note"></p>
-      </div>
-    </div>
-    <noscript><style>.demo-layout,.results-grid,.cite-grid button{display:none}</style><p>Open a video comparison: <a href="assets/sign.mp4">sign text</a>, <a href="assets/count.mp4">object count</a>, <a href="assets/mat.mp4">exercise mat</a>, or <a href="assets/bear.mp4">bear material</a>.</p></noscript>
+  </article><article class="example" id="example-sign">
+    <h3>Example 2 &middot; Text replacement</h3>
+    <p class="question">What location is written on the sign?</p>
+    <figure>
+      <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
+      <video controls muted playsinline preload="none" poster="assets/sign.jpg" src="assets/sign.mp4" aria-label="Text replacement. Original on the left: in Oslob. Edited on the right: in Cebu."><a href="assets/sign.mp4">Download the comparison video</a></video>
+      <div class="answers"><span><span class="sr-only">Original answer: </span>in Oslob</span><span><span class="sr-only">Edited answer: </span>in Cebu</span></div>
+      <figcaption><strong>ViTeX-Bench.</strong> The location under “Whale shark” changes from Oslob to Cebu as the camera moves past the sign.</figcaption>
+    </figure>
+  </article><article class="example" id="example-count">
+    <h3>Example 3 &middot; Object addition</h3>
+    <p class="question">How many brown objects are stationary?</p>
+    <figure>
+      <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
+      <video controls muted playsinline preload="none" poster="assets/count.jpg" src="assets/count.mp4" aria-label="Object addition. Original on the left: One. Edited on the right: Two."><a href="assets/count.mp4">Download the comparison video</a></video>
+      <div class="answers"><span><span class="sr-only">Original answer: </span>One</span><span><span class="sr-only">Edited answer: </span>Two</span></div>
+      <figcaption><strong>MVBench.</strong> The edit adds a stationary brown object on the left. The original brown object remains on the right.</figcaption>
+    </figure>
+  </article><article class="example" id="example-mat">
+    <h3>Example 4 &middot; Object removal</h3>
+    <p class="question">What is on the floor beneath the person?</p>
+    <figure>
+      <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
+      <video controls muted playsinline preload="none" poster="assets/mat.jpg" src="assets/mat.mp4" aria-label="Object removal. Original on the left: A black exercise mat. Edited on the right: Bare floor."><a href="assets/mat.mp4">Download the comparison video</a></video>
+      <div class="answers"><span><span class="sr-only">Original answer: </span>A black exercise mat</span><span><span class="sr-only">Edited answer: </span>Bare floor</span></div>
+      <figcaption><strong>Video-MME-v2.</strong> The edited clip removes the black exercise mat beneath the person’s feet.</figcaption>
+    </figure>
+  </article><article class="example" id="example-bear">
+    <h3>Example 5 &middot; Material change</h3>
+    <p class="question">What color is the bear?</p>
+    <figure>
+      <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
+      <video controls muted playsinline preload="none" poster="assets/bear.jpg" src="assets/bear.mp4" aria-label="Material change. Original on the left: Brown. Edited on the right: Bronze."><a href="assets/bear.mp4">Download the comparison video</a></video>
+      <div class="answers"><span><span class="sr-only">Original answer: </span>Brown</span><span><span class="sr-only">Edited answer: </span>Bronze</span></div>
+      <figcaption><strong>FiVE.</strong> The bear retains its shape and motion while its brown fur takes on a reflective bronze finish.</figcaption>
+    </figure>
+  </article></div></div>
   </section>
-  <section class="method-wrap" id="method"><div class="shell block">
-    <div class="section-heading"><div><p class="eyebrow">Method</p><h2>How CoVE tests exposure</h2></div><p>Counterfactual Video Editing (CoVE) changes the visual detail a question depends on while preserving the rest of the scene as closely as possible.</p></div>
-    <div class="method-steps"><div><h3>Change the visual answer</h3><p>Replace text, add or remove an object, recolor it, or change its material. Keep the question fixed across the pair.</p></div><div><h3>Train on the originals</h3><p>Expose the model to the original video, question and answer. Hold the edited counterpart out of training.</p></div><div><h3>Evaluate both versions</h3><p>Compare answers before exposure and after 1 and 10 epochs. Temporal and answer-order controls probe other kinds of change.</p></div></div>
-    <details class="method-details"><summary>View the editing pipelines</summary><a href="assets/editing-pipelines.webp" aria-label="Open full-size editing pipeline diagram"><img loading="lazy" width="1600" height="784" src="assets/editing-pipelines.webp" alt="Paper diagram showing the localization, editing and compositing stages used for object removal, recoloring, material change, addition and text replacement."></a></details>
-    <details class="abstract"><summary>Read the abstract</summary><p>A video-language model can achieve higher accuracy on benchmark questions previously seen during fine-tuning while becoming less accurate when the visual evidence needed to answer them changes. We study this behavior through controlled benchmark exposure and counterfactual video editing. We introduce <strong>CoVE</strong> (Counterfactual Video Editing), a set of workflows for modifying answer-critical objects, appearance, and scene text while aiming to preserve unrelated content. We evaluate models before and after fine-tuning on the original video–question–answer examples, using both the originals and edited counterparts.</p><p>Across six configurations of Qwen3.5, Molmo2, and InternVL3.5, exposure improves performance on original examples but often reduces it on edited counterparts. After ten epochs of exposure, Qwen3.5-9B’s accuracy increases by 29.1 percentage points on original scene-text examples but decreases by 15.5 percentage points on edited counterparts. For Qwen3.5-9B and Qwen3.5-27B, exposure to evaluation questions and answers without the corresponding videos itself reduces edited accuracy by 13.4 and 12.9 percentage points, respectively. These findings show that better benchmark scores do not necessarily mean better understanding of the video.</p></details>
-  </div></section>
-  <section class="shell block" id="results">
-    <div class="section-heading"><div><p class="eyebrow">Results</p><h2>What exposure changes</h2></div><p>All six models improved on the original scene-text questions after ten epochs of exposure. Five lost accuracy on the edited clips.</p></div>
-    <div class="results-grid">
-      <div class="result-copy"><h3>Scene-text accuracy</h3><p>1,001 question–answer pairs across ViTeX-Bench and NewsVideoQA. Values are pooled accuracies from Table 2.</p><label for="model">Choose a model</label><select id="model"></select></div>
-      <div class="chart"><div class="legend"><span><i></i>Original clips</span><span><i></i>Edited clips</span></div><div id="chart-rows" aria-live="polite"></div></div>
-    </div>
+  <section id="ablations"><h2 class="section-title">CoVE Ablations</h2>
+    <div class="band panel"><div class="column">
+      <div class="table-scroll" role="region" aria-label="Exposure ablation results" tabindex="0"><table>
+        <caption>Effect of training exposure on original and edited accuracy (%)</caption>
+        <thead><tr><th rowspan="2" scope="col">Training exposure</th><th colspan="2" scope="colgroup">Qwen3.5-9B</th><th colspan="2" scope="colgroup">Qwen3.5-27B</th></tr><tr><th scope="col">Original</th><th scope="col">Edited</th><th scope="col">Original</th><th scope="col">Edited</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Released checkpoint</th><td>73.3</td><td>66.8</td><td>75.9</td><td>70.4</td></tr>
+          <tr><th scope="row">Video + other QA</th><td>78.4</td><td>66.4</td><td>81.4</td><td>70.5</td></tr>
+          <tr><th scope="row">Evaluation QA only</th><td>91.9</td><td>53.4</td><td>98.1</td><td>57.5</td></tr>
+          <tr><th scope="row">Video + evaluation QA</th><td>98.9</td><td>54.0</td><td>98.5</td><td>53.6</td></tr>
+        </tbody>
+      </table></div>
+      <p class="table-note">Training on the evaluation questions and answers alone reduced edited accuracy by 13.4 percentage points for Qwen3.5-9B and 12.9 for Qwen3.5-27B. Training on the same videos with other questions changed edited accuracy by less than half a point for either model. Table 3 reports the mean across seven task–dataset pairs after ten epochs.</p>
+    </div></div>
   </section>
-  <section class="cite-wrap" id="citation"><div class="shell block cite-grid"><div><p class="eyebrow">BibTeX</p><h2>Cite this work</h2><button type="button" id="copy" class="button secondary">Copy citation</button><span class="sr-only" role="status" id="copy-status"></span></div><pre><code id="bib">@misc{abeysinghe2026seeing,
+  <section id="results"><h2 class="section-title">Main Results</h2>
+    <div class="band panel"><div class="column">
+      <div class="table-scroll" role="region" aria-label="Scene-text accuracy by model and epoch" tabindex="0"><table>
+        <caption>Scene-text accuracy on 1,001 original and edited examples (%)</caption>
+        <thead><tr><th rowspan="2" scope="col">Model</th><th colspan="2" scope="colgroup">Release</th><th colspan="2" scope="colgroup">Epoch 1</th><th colspan="2" scope="colgroup">Epoch 10</th></tr><tr><th scope="col">Original</th><th scope="col">Edited</th><th scope="col">Original</th><th scope="col">Edited</th><th scope="col">Original</th><th scope="col">Edited</th></tr></thead>
+        <tbody><tr><th scope="row">Qwen3.5-9B</th><td>69.1</td><td>63.0</td><td>75.2</td><td>63.3</td><td>98.2</td><td>47.5</td></tr><tr><th scope="row">Qwen3.5-27B</th><td>70.9</td><td>65.9</td><td>75.4</td><td>60.7</td><td>97.1</td><td>39.5</td></tr><tr><th scope="row">InternVL3.5-8B</th><td>63.0</td><td>57.1</td><td>73.6</td><td>64.5</td><td>98.3</td><td>60.1</td></tr><tr><th scope="row">InternVL3.5-14B</th><td>64.0</td><td>58.9</td><td>69.7</td><td>56.7</td><td>98.6</td><td>47.0</td></tr><tr><th scope="row">InternVL3.5-38B</th><td>68.0</td><td>63.0</td><td>74.1</td><td>72.7</td><td>98.1</td><td>48.7</td></tr><tr><th scope="row">Molmo2-8B</th><td>67.1</td><td>61.0</td><td>72.2</td><td>56.5</td><td>97.4</td><td>45.9</td></tr></tbody>
+      </table></div>
+      <p class="table-note">All six models improved on the original scene-text questions after ten epochs. Five lost accuracy on the edited clips. For Qwen3.5-9B, original accuracy rose from 69.1% to 98.2%, while edited accuracy fell from 63.0% to 47.5%. Table 2 in the paper gives the results for all eight interventions.</p>
+    </div></div>
+  </section>
+  <section class="column citation" id="citation"><div class="bib-heading"><h2>BibTeX</h2><button id="copy" type="button" hidden>Copy citation</button></div><pre><code id="bib">@misc{abeysinghe2026seeing,
   title  = {Seeing or Remembering? Counterfactual Video Edits Reveal the Effects of Data Contamination on Video-LLMs},
   author = {Abeysinghe, Yohan and Raj, Rishie and Chowdhury, Sanjoy and Pramanick, Shraman and Manocha, Dinesh},
   year   = {2026},
   url    = {https://yohanabeysinghe.github.io/cove/}
-}</code></pre></div></section>
+}</code></pre><span role="status" class="sr-only" id="copy-status"></span></section>
 </main>
-<footer><div class="shell footer"><a class="brand" href="#main"><span class="mark" aria-hidden="true"></span>CoVE</a><span>Counterfactual Video Editing</span><a href="https://github.com/YohanAbeysinghe/seeing-or-remembering">GitHub</a></div></footer>
-</body>
-</html>
+</body></html>
