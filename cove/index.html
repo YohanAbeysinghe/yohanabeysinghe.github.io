@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Watch how counterfactual video edits change the answer to the same question. A research project on benchmark exposure in video-language models.">
+  <meta property="og:title" content="Seeing or Remembering? · CoVE">
+  <meta property="og:description" content="Counterfactual video edits reveal the effects of data contamination on video-language models. Explore synchronized original and edited clips.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://yohanabeysinghe.github.io/cove/assets/sweater.jpg">
+  <meta property="og:url" content="https://yohanabeysinghe.github.io/cove/">
+  <title>Seeing or Remembering? · CoVE</title>
+  <link rel="canonical" href="https://yohanabeysinghe.github.io/cove/">
+  <link rel="icon" href="assets/mark.png">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="shell navbar">
+  <a class="brand" href="#main" aria-label="CoVE project home"><span class="mark" aria-hidden="true"></span>CoVE</a>
+  <nav aria-label="Project navigation"><a href="#demos">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Cite</a></nav>
+</div></header>
+<main id="main">
+  <section class="hero"><div class="shell hero-grid">
+    <div class="hero-copy">
+      <h1>Seeing or<br><em>Remembering?</em></h1>
+      <p class="subtitle">Counterfactual Video Edits Reveal the Effects of Data Contamination on <span style="white-space:nowrap">Video-LLMs</span></p>
+      <p class="authors"><span>Yohan Abeysinghe<sup>1</sup></span>, <span>Rishie Raj<sup>1</sup></span>, <span>Sanjoy Chowdhury<sup>1</sup></span>, <span>Shraman Pramanick<sup>2</sup></span>, <span>Dinesh Manocha<sup>1</sup></span></p>
+      <p class="affiliations"><span><sup>1</sup> University of Maryland, College Park</span><span><sup>2</sup> Adobe Systems</span></p>
+      <div class="actions"><a class="button primary" href="assets/seeing-or-remembering.pdf"><span class="doc-icon" aria-hidden="true"></span>Read paper</a><a class="button secondary" href="https://github.com/YohanAbeysinghe/seeing-or-remembering"><span class="code-icon" aria-hidden="true">&lt;/&gt;</span>View code</a></div>
+    </div>
+    <figure class="teaser">
+      <div class="teaser-top"><span class="film-icon" aria-hidden="true">▸</span>Object recoloring</div>
+      <h2>What color is his sweater?</h2>
+      <div class="view-labels"><span>Original video</span><span>Edited video</span></div>
+      <video class="hero-video" controls muted playsinline preload="none" poster="assets/sweater.jpg" aria-label="Side-by-side sweater recoloring demonstration. The same speaker wears grey in the original on the left and blue in the edit on the right." src="assets/sweater.mp4"></video>
+      <div class="answer-pair"><div><i class="swatch grey"></i>Grey</div><div><i class="swatch blue"></i>Blue</div></div>
+      <figcaption>Before exposure, the model answers both clips correctly. After training on the original clip and question–answer pair, it answers “Grey” for both.</figcaption>
+    </figure>
+  </div></section>
+
+  <section class="demos shell block" id="demos" aria-labelledby="demo-title">
+    <div class="section-heading"><div><p class="eyebrow">Video demonstrations</p><h2 id="demo-title">Watch the evidence change.</h2></div><p>Each pair shows the same question with two different visual answers. Play the clips side by side.</p></div>
+    <div class="demo-layout"><div class="demo-list" role="group" aria-label="Choose a video demonstration" id="demo-list"></div>
+      <div class="demo-stage">
+        <div class="stage-meta"><span id="demo-kind"></span><span id="demo-source"></span></div>
+        <h3 id="demo-question" aria-live="polite"></h3>
+        <div class="view-labels"><span>Original video</span><span>Edited video</span></div>
+        <video id="demo-video" controls playsinline muted preload="none"></video>
+        <div class="stage-answers"><div><small>Original answer</small><strong id="answer-original"></strong></div><div><small>Edited answer</small><strong id="answer-edited"></strong></div></div>
+        <p class="demo-note" id="demo-note"></p>
+      </div>
+    </div>
+    <noscript><style>.demo-layout,.results-grid,.cite-grid button{display:none}</style><p>Open a video comparison: <a href="assets/sign.mp4">sign text</a>, <a href="assets/count.mp4">object count</a>, <a href="assets/mat.mp4">exercise mat</a>, or <a href="assets/bear.mp4">bear material</a>.</p></noscript>
+  </section>
+  <section class="method-wrap" id="method"><div class="shell block">
+    <div class="section-heading"><div><p class="eyebrow">Method</p><h2>How CoVE tests exposure</h2></div><p>Counterfactual Video Editing (CoVE) changes the visual detail a question depends on while preserving the rest of the scene as closely as possible.</p></div>
+    <div class="method-steps"><div><h3>Change the visual answer</h3><p>Replace text, add or remove an object, recolor it, or change its material. Keep the question fixed across the pair.</p></div><div><h3>Train on the originals</h3><p>Expose the model to the original video, question and answer. Hold the edited counterpart out of training.</p></div><div><h3>Evaluate both versions</h3><p>Compare answers before exposure and after 1 and 10 epochs. Temporal and answer-order controls probe other kinds of change.</p></div></div>
+    <details class="method-details"><summary>View the editing pipelines</summary><a href="assets/editing-pipelines.webp" aria-label="Open full-size editing pipeline diagram"><img loading="lazy" width="1600" height="784" src="assets/editing-pipelines.webp" alt="Paper diagram showing the localization, editing and compositing stages used for object removal, recoloring, material change, addition and text replacement."></a></details>
+    <details class="abstract"><summary>Read the abstract</summary><p>A video-language model can achieve higher accuracy on benchmark questions previously seen during fine-tuning while becoming less accurate when the visual evidence needed to answer them changes. We study this behavior through controlled benchmark exposure and counterfactual video editing. We introduce <strong>CoVE</strong> (Counterfactual Video Editing), a set of workflows for modifying answer-critical objects, appearance, and scene text while aiming to preserve unrelated content. We evaluate models before and after fine-tuning on the original video–question–answer examples, using both the originals and edited counterparts.</p><p>Across six configurations of Qwen3.5, Molmo2, and InternVL3.5, exposure improves performance on original examples but often reduces it on edited counterparts. After ten epochs of exposure, Qwen3.5-9B’s accuracy increases by 29.1 percentage points on original scene-text examples but decreases by 15.5 percentage points on edited counterparts. For Qwen3.5-9B and Qwen3.5-27B, exposure to evaluation questions and answers without the corresponding videos itself reduces edited accuracy by 13.4 and 12.9 percentage points, respectively. These findings show that better benchmark scores do not necessarily mean better understanding of the video.</p></details>
+  </div></section>
+  <section class="shell block" id="results">
+    <div class="section-heading"><div><p class="eyebrow">Results</p><h2>What exposure changes</h2></div><p>All six models improved on the original scene-text questions after ten epochs of exposure. Five lost accuracy on the edited clips.</p></div>
+    <div class="results-grid">
+      <div class="result-copy"><h3>Scene-text accuracy</h3><p>1,001 question–answer pairs across ViTeX-Bench and NewsVideoQA. Values are pooled accuracies from Table 2.</p><label for="model">Choose a model</label><select id="model"></select></div>
+      <div class="chart"><div class="legend"><span><i></i>Original clips</span><span><i></i>Edited clips</span></div><div id="chart-rows" aria-live="polite"></div></div>
+    </div>
+  </section>
+  <section class="cite-wrap" id="citation"><div class="shell block cite-grid"><div><p class="eyebrow">BibTeX</p><h2>Cite this work</h2><button type="button" id="copy" class="button secondary">Copy citation</button><span class="sr-only" role="status" id="copy-status"></span></div><pre><code id="bib">@misc{abeysinghe2026seeing,
+  title  = {Seeing or Remembering? Counterfactual Video Edits Reveal the Effects of Data Contamination on Video-LLMs},
+  author = {Abeysinghe, Yohan and Raj, Rishie and Chowdhury, Sanjoy and Pramanick, Shraman and Manocha, Dinesh},
+  year   = {2026},
+  url    = {https://yohanabeysinghe.github.io/cove/}
+}</code></pre></div></section>
+</main>
+<footer><div class="shell footer"><a class="brand" href="#main"><span class="mark" aria-hidden="true"></span>CoVE</a><span>Counterfactual Video Editing</span><a href="https://github.com/YohanAbeysinghe/seeing-or-remembering">GitHub</a></div></footer>
+</body>
+</html>
