@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://yohanabeysinghe.github.io/cove/">
   <link rel="icon" href="assets/mark.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans%7CNoto+Sans&amp;display=swap">
-  <link rel="stylesheet" href="site.css?v=4">
+  <link rel="stylesheet" href="site.css?v=5">
   <script src="site.js?v=3" defer></script>
 </head>
 <body>
@@ -33,6 +33,10 @@
   <section class="tldr narrow"><h2>TL;DR</h2>
     <p>CoVE edits the part of a video that determines the answer to a question. After training on the original examples, video-language models often score higher on familiar clips and lower on their edited counterparts.</p>
   </section>
+  <figure class="column sweater-example">
+    <a href="assets/sweater-recoloring.png" aria-label="Open the full-size sweater recoloring example"><img src="assets/sweater-recoloring.png" width="1801" height="519" alt="The speaker wears a grey sweater in the original video and a blue sweater in the edited video."></a>
+    <figcaption><strong>Before controlled exposure,</strong> the model correctly answers “grey” for the original and “blue” for the edit. <strong>After fine-tuning on the original example,</strong> it answers “grey” for both.</figcaption>
+  </figure>
   <section class="band overview" id="method"><div class="column">
     <h2>CoVE Overview</h2>
     <figure><a href="assets/editing-pipelines.webp" aria-label="Open the full-size CoVE editing pipeline figure"><img src="assets/editing-pipelines.webp" width="1600" height="784" alt="Four editing pipelines for object removal and recoloring, material change, object addition, and scene-text replacement."></a>
@@ -43,8 +47,8 @@
     <div class="band panel"><figure class="column"><a href="assets/semantic-edits.webp" aria-label="Open the full-size examples of the five semantic edit types"><img loading="lazy" width="1600" height="1023" src="assets/semantic-edits.webp" alt="Five examples from the paper: sign location, beanie color, number of blue cubes, number of red cups, and plant-pot material."></a>
     <figcaption>The semantic evaluation contains <strong>1,609 question–answer pairs</strong>: 1,001 text replacements, 144 object removals, 185 recolorings, 179 object additions and 100 material changes. TempCompass adds 288 segment-reordering pairs, bringing the answer-changing set to 1,897. The paper also reports temporal grounding and answer-option rotation controls.</figcaption></figure></div>
   </section>
-  <section id="demos"><h2 class="section-title">Qualitative Results of CoVE</h2>
-    <div class="band"><div class="column examples"><p class="example-intro">These are the five illustrative edits in <a href="assets/seeing-or-remembering.pdf#page=8">Figure 4 of the paper</a>, in row order. The sign uses the archived video edit. For the other four demos, we used the paper’s edited frames as references and reconstructed the edits on every frame of the original footage.</p>
+  <section id="demos"><h2 class="section-title">Examples of CoVE Video Edits</h2>
+    <div class="band"><div class="column examples"><p class="example-intro">We produced each video edit with the CoVE pipeline for its edit type. The sign example shows the archived edit. For the other four demos, we used the edited frames in <a href="assets/seeing-or-remembering.pdf#page=8">Figure 4 of the paper</a> as visual references when running the corresponding pipeline on the original footage.</p>
   <article class="example" id="example-sign">
     <h3>Example 1</h3>
     <figure>
@@ -54,6 +58,7 @@
         <div class="player">
           <video width="1920" height="540" controls muted playsinline preload="none" poster="assets/fig4-sign.jpg" src="assets/fig4-sign.mp4" aria-label="Text replacement. Original on the left: Oslob. Edited on the right: Cebu."><a href="assets/fig4-sign.mp4">Download the comparison video</a></video>
         </div>
+        <p class="answer-label">Correct answer</p>
         <div class="answers"><span><span class="sr-only">Original answer: </span>Oslob</span><span><span class="sr-only">Edited answer: </span>Cebu</span></div>
       </div>
       <figcaption><strong>Text replacement · ViTeX-Bench.</strong> On the whale shark sign, “in Oslob” becomes “in Cebu.”</figcaption>
@@ -68,6 +73,7 @@
         <div class="player">
           <video width="1280" height="480" controls muted playsinline preload="none" poster="assets/fig4-beanie.jpg?v=full-rate-1" src="assets/fig4-beanie.mp4?v=full-rate-1" aria-label="Object recoloring. Original on the left: Dark blue. Edited on the right: Yellow."><a href="assets/fig4-beanie.mp4?v=full-rate-1">Download the comparison video</a></video>
         </div>
+        <p class="answer-label">Correct answer</p>
         <div class="answers"><span><span class="sr-only">Original answer: </span>Dark blue</span><span><span class="sr-only">Edited answer: </span>Yellow</span></div>
       </div>
       <figcaption><strong>Object recoloring · Video-MME-v2.</strong> The man turns his head while the edited beanie stays yellow. Both views follow the source at 24 frames per second.</figcaption>
@@ -82,6 +88,7 @@
         <div class="player">
           <video width="960" height="320" controls muted playsinline preload="none" poster="assets/fig4-blue-cubes.jpg?v=full-rate-1" src="assets/fig4-blue-cubes.mp4?v=full-rate-1" aria-label="Object addition. Original on the left: 1. Edited on the right: 2."><a href="assets/fig4-blue-cubes.mp4?v=full-rate-1">Download the comparison video</a></video>
         </div>
+        <p class="answer-label">Correct answer</p>
         <div class="answers"><span><span class="sr-only">Original answer: </span>1</span><span><span class="sr-only">Edited answer: </span>2</span></div>
       </div>
       <figcaption><strong>Object addition · MVBench / CLEVRER.</strong> The extra blue cube stays fixed at the upper right as the other objects move. Both views show all 128 source frames at 25 frames per second.</figcaption>
@@ -96,6 +103,7 @@
         <div class="player">
           <video width="1344" height="384" controls muted playsinline preload="none" poster="assets/fig4-red-cups.jpg?v=full-rate-1" src="assets/fig4-red-cups.mp4?v=full-rate-1" aria-label="Object removal. Original on the left: 3. Edited on the right: 2."><a href="assets/fig4-red-cups.mp4?v=full-rate-1">Download the comparison video</a></video>
         </div>
+        <p class="answer-label">Correct answer</p>
         <div class="answers"><span><span class="sr-only">Original answer: </span>3</span><span><span class="sr-only">Edited answer: </span>2</span></div>
       </div>
       <figcaption><strong>Object removal · Video-MME-v2.</strong> The upper red cup is removed as the hands move across the table. Both views follow the source at 30 frames per second.</figcaption>
@@ -110,11 +118,23 @@
         <div class="player">
           <video width="1344" height="384" controls muted playsinline preload="none" poster="assets/fig4-flowerpot.jpg?v=full-rate-1" src="assets/fig4-flowerpot.mp4?v=full-rate-1" aria-label="Material change. Original on the left: Terracotta. Edited on the right: Stainless steel."><a href="assets/fig4-flowerpot.mp4?v=full-rate-1">Download the comparison video</a></video>
         </div>
+        <p class="answer-label">Correct answer</p>
         <div class="answers"><span><span class="sr-only">Original answer: </span>Terracotta</span><span><span class="sr-only">Edited answer: </span>Stainless steel</span></div>
       </div>
       <figcaption><strong>Material change · Video-MME-v2.</strong> The pot changes from terracotta to stainless steel. The demo cuts from watering to a later excerpt of the original time-lapse showing growth through day 50. Both play at the source rate of 29.97 frames per second.</figcaption>
     </figure>
   </article></div></div>
+  </section>
+  <section id="results"><h2 class="section-title">Scene-text results</h2>
+    <div class="band panel"><div class="column">
+      <p class="result-lead">After ten epochs, Qwen3.5-9B’s accuracy rose from <strong>69.1% to 98.2%</strong> on the original clips and fell from <strong>63.0% to 47.5%</strong> on the edited clips.</p>
+      <div class="table-scroll" role="region" aria-label="Scene-text accuracy by model and epoch" tabindex="0"><table>
+        <caption>Scene-text accuracy on 1,001 original and edited examples (%)</caption>
+        <thead><tr><th rowspan="2" scope="col">Model</th><th colspan="2" scope="colgroup">Release</th><th colspan="2" scope="colgroup">Epoch 1</th><th colspan="2" scope="colgroup">Epoch 10</th></tr><tr><th scope="col">Original</th><th scope="col">Edited</th><th scope="col">Original</th><th scope="col">Edited</th><th scope="col">Original</th><th scope="col">Edited</th></tr></thead>
+        <tbody><tr><th scope="row">Qwen3.5-9B</th><td>69.1</td><td>63.0</td><td>75.2</td><td>63.3</td><td>98.2</td><td>47.5</td></tr><tr><th scope="row">Qwen3.5-27B</th><td>70.9</td><td>65.9</td><td>75.4</td><td>60.7</td><td>97.1</td><td>39.5</td></tr><tr><th scope="row">InternVL3.5-8B</th><td>63.0</td><td>57.1</td><td>73.6</td><td>64.5</td><td>98.3</td><td>60.1</td></tr><tr><th scope="row">InternVL3.5-14B</th><td>64.0</td><td>58.9</td><td>69.7</td><td>56.7</td><td>98.6</td><td>47.0</td></tr><tr><th scope="row">InternVL3.5-38B</th><td>68.0</td><td>63.0</td><td>74.1</td><td>72.7</td><td>98.1</td><td>48.7</td></tr><tr><th scope="row">Molmo2-8B</th><td>67.1</td><td>61.0</td><td>72.2</td><td>56.5</td><td>97.4</td><td>45.9</td></tr></tbody>
+      </table></div>
+      <p class="table-note">All six models improved on the original scene-text questions after ten epochs. Five lost accuracy on the edited clips. Table 2 in the paper gives the results for all eight interventions.</p>
+    </div></div>
   </section>
   <section id="ablations"><h2 class="section-title">CoVE Ablations</h2>
     <div class="band panel"><div class="column">
@@ -129,16 +149,6 @@
         </tbody>
       </table></div>
       <p class="table-note">Training on the evaluation questions and answers alone reduced edited accuracy by 13.4 percentage points for Qwen3.5-9B and 12.9 for Qwen3.5-27B. Training on the same videos with other questions changed edited accuracy by less than half a point for either model. Table 3 reports the mean across seven task–dataset pairs after ten epochs.</p>
-    </div></div>
-  </section>
-  <section id="results"><h2 class="section-title">Main Results</h2>
-    <div class="band panel"><div class="column">
-      <div class="table-scroll" role="region" aria-label="Scene-text accuracy by model and epoch" tabindex="0"><table>
-        <caption>Scene-text accuracy on 1,001 original and edited examples (%)</caption>
-        <thead><tr><th rowspan="2" scope="col">Model</th><th colspan="2" scope="colgroup">Release</th><th colspan="2" scope="colgroup">Epoch 1</th><th colspan="2" scope="colgroup">Epoch 10</th></tr><tr><th scope="col">Original</th><th scope="col">Edited</th><th scope="col">Original</th><th scope="col">Edited</th><th scope="col">Original</th><th scope="col">Edited</th></tr></thead>
-        <tbody><tr><th scope="row">Qwen3.5-9B</th><td>69.1</td><td>63.0</td><td>75.2</td><td>63.3</td><td>98.2</td><td>47.5</td></tr><tr><th scope="row">Qwen3.5-27B</th><td>70.9</td><td>65.9</td><td>75.4</td><td>60.7</td><td>97.1</td><td>39.5</td></tr><tr><th scope="row">InternVL3.5-8B</th><td>63.0</td><td>57.1</td><td>73.6</td><td>64.5</td><td>98.3</td><td>60.1</td></tr><tr><th scope="row">InternVL3.5-14B</th><td>64.0</td><td>58.9</td><td>69.7</td><td>56.7</td><td>98.6</td><td>47.0</td></tr><tr><th scope="row">InternVL3.5-38B</th><td>68.0</td><td>63.0</td><td>74.1</td><td>72.7</td><td>98.1</td><td>48.7</td></tr><tr><th scope="row">Molmo2-8B</th><td>67.1</td><td>61.0</td><td>72.2</td><td>56.5</td><td>97.4</td><td>45.9</td></tr></tbody>
-      </table></div>
-      <p class="table-note">All six models improved on the original scene-text questions after ten epochs. Five lost accuracy on the edited clips. For Qwen3.5-9B, original accuracy rose from 69.1% to 98.2%, while edited accuracy fell from 63.0% to 47.5%. Table 2 in the paper gives the results for all eight interventions.</p>
     </div></div>
   </section>
   <section class="column citation" id="citation"><div class="bib-heading"><h2>BibTeX</h2><button id="copy" type="button" hidden>Copy citation</button></div><pre><code id="bib">@misc{abeysinghe2026seeing,
