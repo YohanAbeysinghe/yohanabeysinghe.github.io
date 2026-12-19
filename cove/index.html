@@ -8,13 +8,13 @@
   <meta property="og:title" content="Seeing or Remembering? · CoVE">
   <meta property="og:description" content="Counterfactual video edits reveal the effects of data contamination on video-language models. Explore synchronized original and edited clips.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://yohanabeysinghe.github.io/cove/assets/sweater.jpg">
+  <meta property="og:image" content="https://yohanabeysinghe.github.io/cove/assets/fig4-sign.jpg">
   <meta property="og:url" content="https://yohanabeysinghe.github.io/cove/">
   <title>Seeing or Remembering? · CoVE</title>
   <link rel="canonical" href="https://yohanabeysinghe.github.io/cove/">
   <link rel="icon" href="assets/mark.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans%7CNoto+Sans&amp;display=swap">
-  <link rel="stylesheet" href="site.css?v=2">
+  <link rel="stylesheet" href="site.css?v=3">
   <script src="site.js?v=2" defer></script>
 </head>
 <body>
@@ -45,50 +45,55 @@
     <figcaption>The semantic evaluation contains <strong>1,609 question–answer pairs</strong>: 1,001 text replacements, 144 object removals, 185 recolorings, 179 object additions and 100 material changes. TempCompass adds 288 segment-reordering pairs, bringing the answer-changing set to 1,897. The paper also reports temporal grounding and answer-option rotation controls.</figcaption></figure></div>
   </section>
   <section id="demos"><h2 class="section-title">Qualitative Results of CoVE</h2>
-    <div class="band"><div class="column examples"><article class="example" id="example-sweater">
-    <h3>Example 1 &middot; Object recoloring</h3>
-    <p class="question">What color is his sweater?</p>
+    <div class="band"><div class="column examples"><p class="example-intro">These are the five illustrative edits in <a href="assets/seeing-or-remembering.pdf#page=8">Figure 4 of the paper</a>, in row order. The authors used image generation to edit reference frames for these comparisons.</p>
+  <article class="example" id="example-sign">
+    <h3>Example 1 &middot; Text replacement</h3>
+    <p class="question">What location is printed on the sign?</p>
     <figure>
       <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
-      <video controls muted playsinline preload="none" poster="assets/sweater.jpg" src="assets/sweater.mp4" aria-label="Object recoloring. Original on the left: Grey. Edited on the right: Blue."><a href="assets/sweater.mp4">Download the comparison video</a></video>
-      <div class="answers"><span><span class="sr-only">Original answer: </span>Grey</span><span><span class="sr-only">Edited answer: </span>Blue</span></div>
-      <figcaption><strong>Video-MME-v2.</strong> The speaker’s sweater changes from grey to blue. Before exposure, the model answers correctly on both clips. After fine-tuning on the original video and its question–answer pair, it answers “Grey” on both.</figcaption>
+      <video controls muted playsinline preload="none" poster="assets/fig4-sign.jpg" src="assets/fig4-sign.mp4" aria-label="Text replacement. Original on the left: Oslob. Edited on the right: Cebu."><a href="assets/fig4-sign.mp4">Download the comparison video</a></video>
+      <div class="answers"><span><span class="sr-only">Original answer: </span>Oslob</span><span><span class="sr-only">Edited answer: </span>Cebu</span></div>
+      <figcaption><strong>ViTeX-Bench.</strong> On the whale shark sign, “in Oslob” becomes “in Cebu.”</figcaption>
     </figure>
-  </article><article class="example" id="example-sign">
-    <h3>Example 2 &middot; Text replacement</h3>
-    <p class="question">What location is written on the sign?</p>
+  </article>
+  <article class="example" id="example-beanie">
+    <h3>Example 2 &middot; Object recoloring</h3>
+    <p class="question">What color is the beanie?</p>
     <figure>
       <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
-      <video controls muted playsinline preload="none" poster="assets/sign.jpg" src="assets/sign.mp4" aria-label="Text replacement. Original on the left: in Oslob. Edited on the right: in Cebu."><a href="assets/sign.mp4">Download the comparison video</a></video>
-      <div class="answers"><span><span class="sr-only">Original answer: </span>in Oslob</span><span><span class="sr-only">Edited answer: </span>in Cebu</span></div>
-      <figcaption><strong>ViTeX-Bench.</strong> The location under “Whale shark” changes from Oslob to Cebu as the camera moves past the sign.</figcaption>
+      <video controls muted playsinline preload="none" poster="assets/fig4-beanie.jpg" src="assets/fig4-beanie.mp4" aria-label="Object recoloring. Original on the left: Dark blue. Edited on the right: Yellow."><a href="assets/fig4-beanie.mp4">Download the comparison video</a></video>
+      <div class="answers"><span><span class="sr-only">Original answer: </span>Dark blue</span><span><span class="sr-only">Edited answer: </span>Yellow</span></div>
+      <figcaption><strong>Video-MME-v2.</strong> The beanie stays yellow as the man turns his head. This archived clip plays at its native one frame per second.</figcaption>
     </figure>
-  </article><article class="example" id="example-count">
+  </article>
+  <article class="example" id="example-blue-cubes">
     <h3>Example 3 &middot; Object addition</h3>
-    <p class="question">How many brown objects are stationary?</p>
+    <p class="question">How many stationary blue objects are there?</p>
     <figure>
       <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
-      <video controls muted playsinline preload="none" poster="assets/count.jpg" src="assets/count.mp4" aria-label="Object addition. Original on the left: One. Edited on the right: Two."><a href="assets/count.mp4">Download the comparison video</a></video>
-      <div class="answers"><span><span class="sr-only">Original answer: </span>One</span><span><span class="sr-only">Edited answer: </span>Two</span></div>
-      <figcaption><strong>MVBench.</strong> The edit adds a stationary brown object on the left. The original brown object remains on the right.</figcaption>
+      <video controls muted playsinline preload="none" poster="assets/fig4-blue-cubes.jpg" src="assets/fig4-blue-cubes.mp4" aria-label="Object addition. Original on the left: 1. Edited on the right: 2."><a href="assets/fig4-blue-cubes.mp4">Download the comparison video</a></video>
+      <div class="answers"><span><span class="sr-only">Original answer: </span>1</span><span><span class="sr-only">Edited answer: </span>2</span></div>
+      <figcaption><strong>MVBench / CLEVRER.</strong> A second stationary blue cube appears at the upper right. The sequence shows five paired frames sampled from the source video.</figcaption>
     </figure>
-  </article><article class="example" id="example-mat">
+  </article>
+  <article class="example" id="example-red-cups">
     <h3>Example 4 &middot; Object removal</h3>
-    <p class="question">What is on the floor beneath the person?</p>
+    <p class="question">How many red cups are on the table?</p>
     <figure>
       <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
-      <video controls muted playsinline preload="none" poster="assets/mat.jpg" src="assets/mat.mp4" aria-label="Object removal. Original on the left: A black exercise mat. Edited on the right: Bare floor."><a href="assets/mat.mp4">Download the comparison video</a></video>
-      <div class="answers"><span><span class="sr-only">Original answer: </span>A black exercise mat</span><span><span class="sr-only">Edited answer: </span>Bare floor</span></div>
-      <figcaption><strong>Video-MME-v2.</strong> The edited clip removes the black exercise mat beneath the person’s feet.</figcaption>
+      <video controls muted playsinline preload="none" poster="assets/fig4-red-cups.jpg" src="assets/fig4-red-cups.mp4" aria-label="Object removal. Original on the left: 3. Edited on the right: 2."><a href="assets/fig4-red-cups.mp4">Download the comparison video</a></video>
+      <div class="answers"><span><span class="sr-only">Original answer: </span>3</span><span><span class="sr-only">Edited answer: </span>2</span></div>
+      <figcaption><strong>Video-MME-v2.</strong> The upper red cup disappears. Five sampled frames show the remaining two cups as the hands enter the scene.</figcaption>
     </figure>
-  </article><article class="example" id="example-bear">
+  </article>
+  <article class="example" id="example-flowerpot">
     <h3>Example 5 &middot; Material change</h3>
-    <p class="question">What color is the bear?</p>
+    <p class="question">What material is the flowerpot made of?</p>
     <figure>
       <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
-      <video controls muted playsinline preload="none" poster="assets/bear.jpg" src="assets/bear.mp4" aria-label="Material change. Original on the left: Brown. Edited on the right: Bronze."><a href="assets/bear.mp4">Download the comparison video</a></video>
-      <div class="answers"><span><span class="sr-only">Original answer: </span>Brown</span><span><span class="sr-only">Edited answer: </span>Bronze</span></div>
-      <figcaption><strong>FiVE.</strong> The bear retains its shape and motion while its brown fur takes on a reflective bronze finish.</figcaption>
+      <video controls muted playsinline preload="none" poster="assets/fig4-flowerpot.jpg" src="assets/fig4-flowerpot.mp4" aria-label="Material change. Original on the left: Terracotta. Edited on the right: Stainless steel."><a href="assets/fig4-flowerpot.mp4">Download the comparison video</a></video>
+      <div class="answers"><span><span class="sr-only">Original answer: </span>Terracotta</span><span><span class="sr-only">Edited answer: </span>Stainless steel</span></div>
+      <figcaption><strong>Video-MME-v2.</strong> The pot changes from terracotta to stainless steel. Five sampled frames span the watering scene and the later “50 Day” view.</figcaption>
     </figure>
   </article></div></div>
   </section>

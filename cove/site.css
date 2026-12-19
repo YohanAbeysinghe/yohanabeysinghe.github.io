@@ -112,3 +112,5 @@ pre { background: #f5f5f5; padding: 18px 22px; font: .86rem/1.55 monospace; whit
   nav { display: grid; grid-template-columns: repeat(2, max-content); }
   nav a { justify-content: center; }
 }
+
+.example-intro { max-width: 800px; margin: 0 auto 28px; }
