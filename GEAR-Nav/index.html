@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GEAR-Nav: Geometric Energy-Guided Aggregation and Refinement for Vision-Language Navigation</title>
+  <meta name="description" content="GEAR-Nav learns to refine navigation paths from everyday walking videos. See Vision 60 robot trials and compare policies in the real world and Isaac Sim.">
+  <meta name="citation_title" content="GEAR-Nav: Geometric Energy-Guided Aggregation and Refinement for Vision-Language Navigation">
+  <meta name="citation_author" content="Yohan Abeysinghe">
+  <meta name="citation_author" content="Gershom Seneviratne">
+  <meta name="citation_author" content="Jianyu An">
+  <meta name="citation_author" content="Dinesh Manocha">
+  <meta name="citation_publication_date" content="2026/12/07">
+  <meta name="citation_arxiv_id" content="2612.11564">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.11564">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.9a1 1 0 0 1 1.5-.9l13 8.1a1 1 0 0 1 0 1.8L7.5 21a1 1 0 0 1-1.5-.9z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h5v18H5zm9 0h5v18h-5z"/></symbol>
+    <symbol id="replay-icon" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.6 8.4M3 4v6h6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="paper wrap">
+    <h1><span>GEAR-Nav: Geometric Energy-Guided</span> <span>Aggregation and Refinement for</span> <span>Vision-Language Navigation</span></h1>
+    <p class="authors">
+      <span><a href="https://yohanabeysinghe.github.io/">Yohan Abeysinghe</a>,</span>
+      <span><a href="https://gershom.me/">Gershom Seneviratne</a>,</span>
+      <span><a href="https://furrrow.github.io/">Jianyu An</a>,</span>
+      <span><a href="https://www.cs.umd.edu/people/dmanocha">Dinesh Manocha</a></span>
+    </p>
+    <p class="affiliation">University of Maryland, College Park</p>
+    <div class="resources">
+      <a class="pill" href="https://arxiv.org/abs/2612.11564" aria-label="Paper on arXiv" title="arXiv preprint 2612.11564">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 1h8l6 6v14c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2zm7 2v6h6zM8 12v1.6h8V12zm0 4v1.6h6V16z" fill-rule="evenodd"/></svg>Paper
+      </a>
+      <a class="pill" href="#demos" id="demo-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 4c-3.1 0-6.5.1-8.6.5C1.5 4.9.8 6.3.6 8a32 32 0 0 0 0 8c.2 1.7.9 3.1 2.8 3.5 4.5.7 12.7.7 17.2 0 1.9-.4 2.6-1.8 2.8-3.5a32 32 0 0 0 0-8c-.2-1.7-.9-3.1-2.8-3.5C18.5 4.1 15.1 4 12 4zm-2.5 4 7 4-7 4z"/></svg><span>Video</span>
+      </a>
+      <a class="pill" href="https://github.com/YohanAbeysinghe/GEAR-Nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.18c-3.22.7-3.9-1.36-3.9-1.36-.53-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.78 2.71 1.27 3.37.97.1-.75.4-1.26.74-1.55-2.57-.3-5.28-1.29-5.28-5.74 0-1.27.46-2.3 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.74.82 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.15v3.18c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>Code
+      </a>
+      <a class="pill" href="#bibtex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 13q0-8 8.8-9v3.6Q6 8.5 6 12h5v9H2zm12 0q0-8 8.8-9v3.6Q18 8.5 18 12h5v9h-9z"/></svg>BibTeX
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="summary wrap short" aria-labelledby="tldr">
+      <h2 id="tldr">TL;DR</h2>
+      <p>GEAR-Nav learns to navigate from everyday walking videos without robot demonstrations or planner-generated paths. During training, scene geometry teaches the model how to adjust a proposed path. On the robot, it refines that path using the camera image and the goal.</p>
+    </section>
+
+    <section class="band overview" aria-labelledby="overview">
+      <div class="wrap">
+        <div class="heading-row">
+          <h2 id="overview">GEAR-Nav Overview</h2>
+          <button type="button" class="small-control" id="preview-control" aria-controls="previews" hidden>
+            <svg aria-hidden="true"><use href="#play"/></svg><span>Play</span>
+          </button>
+        </div>
+        <div id="previews" class="previews">
+          <figure>
+            <video muted loop playsinline preload="none" width="396" height="704" poster="assets/video/preview-1.jpg" data-src="assets/video/preview-1.mp4" aria-label="Vision 60 approaching the chair on its way to the person in orange"></video>
+            <figcaption><strong>Person in orange</strong>Language instruction</figcaption>
+          </figure>
+          <figure>
+            <video muted loop playsinline preload="none" width="396" height="704" poster="assets/video/preview-2.jpg" data-src="assets/video/preview-2.mp4" aria-label="Vision 60 navigating around a table toward the blue chair"></video>
+            <figcaption><strong>Blue chair</strong>Robot-frame waypoint</figcaption>
+          </figure>
+          <figure>
+            <video muted loop playsinline preload="none" width="396" height="704" poster="assets/video/preview-3.jpg" data-src="assets/video/preview-3.mp4" aria-label="Vision 60 walking along the outdoor path toward a scooter"></video>
+            <figcaption><strong>Scooter</strong>Goal image crop</figcaption>
+          </figure>
+        </div>
+        <figure class="pipeline">
+          <a class="enlarge" href="assets/figures/gear_pipeline.png">
+            <img src="assets/figures/gear_pipeline.png" width="1222" height="589" loading="lazy" alt="GEAR-Nav predicts waypoint updates from the image, goal and current path. During training, geometric energy supplies correction targets, which accumulate across rounds.">
+          </a>
+          <figcaption><a href="https://arxiv.org/html/2612.11564v1#S2.F2">Figure 2.</a> We reconstruct the scene from video and use the resulting geometry to score a candidate path. The model learns how far and in which direction to move each waypoint, then applies those corrections repeatedly to reach the goal.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap prose" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>First-person walking videos show how people move through clutter, but they lack robot action labels and paths to specified goals. We reconstruct each scene offline and use its geometry to score proposed paths. The score accounts for obstacle clearance, progress toward the goal, backward motion, initial heading and smoothness. It tells us how to correct each waypoint without a robot demonstration or a planner-generated route.</p>
+      <p>As the model revises a path, it encounters intermediate paths that differ from the ones it started with. We compute new correction targets for these paths and add them to the earlier training examples. At deployment, the model predicts corrections from the RGB camera image, the goal and the current path. It updates the path 14 times before sending it to the robot’s waypoint tracker, without reconstructing the scene or evaluating the geometric score.</p>
+    </section>
+
+    <section class="band" aria-labelledby="learning">
+      <div class="wrap">
+        <h2 id="learning">Learning to refine a path</h2>
+        <div class="learning-pair">
+          <figure id="teaser">
+            <a class="enlarge" href="assets/figures/gear_teaser.png">
+              <picture>
+                <source type="image/webp" srcset="assets/figures/gear_teaser.webp">
+                <img src="assets/figures/gear_teaser.png" width="1626" height="2043" loading="lazy" alt="Three street scenes. Each row pairs an overhead distance field on the left with a camera view on the right. The gray initial path bends and extends toward the star through successive refinements.">
+              </picture>
+            </a>
+            <figcaption><a href="https://arxiv.org/html/2612.11564v1#S0.F1">Figure 1.</a> Each row shows the same paths on a distance field (left) and in the camera image (right). The orange path is the final prediction. The star marks the goal.</figcaption>
+          </figure>
+          <div class="training">
+            <h3>Where do the targets come from?</h3>
+            <p>We reconstruct the scene from a walking video and measure how far each point is from the nearest obstacle. This distance field helps us score the path. The negative energy gradient gives the direction to move each waypoint. A line search sets the step size by testing progressively smaller moves. If none passes the energy check, the path stays fixed.</p>
+            <p>In each training round, the model visits new paths. We compute fresh correction targets and keep the earlier examples so the model learns from both.</p>
+            <figure>
+              <a class="enlarge" href="assets/figures/round_updates.png">
+                <img src="assets/figures/round_updates.png" width="1088" height="681" loading="lazy" alt="Median and 95th-percentile changes to waypoint coordinates over 61 aggregation rounds, with round 14 marked as the continuation checkpoint.">
+              </a>
+              <figcaption><a href="https://arxiv.org/html/2612.11564v1#S4.F3">Figure 3.</a> Across 1,024 training examples, the median change in waypoint coordinates fell from 79.3 cm in round 1 to 2.54 cm in round 14. We continued training from that checkpoint.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="refinement">
+          <h3>One path at deployment</h3>
+          <p class="short">The model now predicts its own corrections. Each update revises one plan while the image and goal stay fixed. The distance field below helps us see the route. The robot does not use it.</p>
+          <fieldset class="selector" id="updates" hidden>
+            <legend class="sr-only">Inference updates to the same path</legend>
+            <label><input type="radio" name="step" value="0" checked><span>Initial</span></label>
+            <label><input type="radio" name="step" value="6"><span>6 updates</span></label>
+            <label><input type="radio" name="step" value="14"><span>14 updates</span></label>
+          </fieldset>
+          <figure>
+            <a class="enlarge" href="assets/figures/refine-0.png">
+              <img id="refinement-image" src="assets/figures/refine-0.png" width="1172" height="807" loading="lazy" alt="The short gray initial path stops well before the gold star.">
+            </a>
+            <figcaption id="step-caption" aria-live="polite">The gray dots mark the initial waypoints. The star marks the goal.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap experiments" id="demos" aria-labelledby="experiments">
+      <h2 id="experiments">Real-world experiments</h2>
+      <div id="comparison" hidden>
+        <fieldset class="selector" id="scenes">
+          <legend class="sr-only">Choose a Vision 60 navigation scene</legend>
+          <label><input type="radio" name="scene" value="1" checked><span>1 · Person in orange</span></label>
+          <label><input type="radio" name="scene" value="2"><span>2 · Blue chair</span></label>
+          <label><input type="radio" name="scene" value="3"><span>3 · Scooter</span></label>
+        </fieldset>
+        <div class="scene-description" aria-live="polite" aria-atomic="true">
+          <p id="task"></p>
+          <p id="goal"></p>
+        </div>
+        <div id="players">
+          <div class="toolbar" role="group" aria-label="Playback for the selected trials">
+            <button type="button" id="toggle" class="pill" aria-controls="runs">
+              <svg aria-hidden="true"><use href="#play"/></svg><span>Play all</span>
+            </button>
+            <button type="button" id="replay" class="small-control" aria-controls="runs">
+              <svg aria-hidden="true"><use href="#replay-icon"/></svg>Replay
+            </button>
+            <input type="range" id="timeline" aria-label="Playback position for all trials" min="0" max="1" step="0.1" value="0">
+            <span id="clock"></span>
+          </div>
+          <div class="runs" id="runs"></div>
+          <p id="playback-note" role="status"></p>
+        </div>
+        <p class="recordings">These are separate Vision 60 trials played at normal speed. Each policy used its supported goal interface. Shorter recordings stop on their last frame.</p>
+      </div>
+      <noscript>
+        <p>Watch the Vision 60 navigate to <a href="assets/video/1-gear.mp4">the person in orange</a>, <a href="assets/video/2-gear.mp4">the blue chair</a> or <a href="assets/video/3-gear.mp4">the scooter</a>.</p>
+      </noscript>
+      <figure class="routes">
+        <a class="enlarge" href="assets/figures/gear_realworld.png">
+          <picture>
+            <source type="image/webp" srcset="assets/figures/gear_realworld.webp">
+            <img src="assets/figures/gear_realworld.png" width="1532" height="615" loading="lazy" alt="Recorded orange routes curve around a chair to a person, around a table to a blue chair, and along a sidewalk to a scooter. Blue, pink and purple lines illustrate failed baseline routes.">
+          </picture>
+        </a>
+        <figcaption><a href="https://arxiv.org/html/2612.11564v1#S5.F4">Figure 4.</a> The orange lines trace recorded GEAR-Nav paths. The baseline routes are schematic. Stars mark goals and crosses mark failed runs.</figcaption>
+      </figure>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <div class="wrap results">
+        <h2 id="results">Ablations and main results</h2>
+        <h3>Why train on intermediate paths?</h3>
+        <figure class="plot">
+          <a class="enlarge" href="assets/figures/aggregation_refinement.png">
+            <img src="assets/figures/aggregation_refinement.png" width="1088" height="496" loading="lazy" alt="Across 300 held-out pairs, GEAR-Nav more often lowers energy on the same candidate and ends closer to the goal on its own paths. Median endpoint error ends at 1.26 m versus 5.40 m.">
+          </a>
+          <figcaption><a href="https://arxiv.org/pdf/2612.11564#page=8">Figure 7.</a> At update 8, GEAR-Nav lowered the energy of 236 of 300 shared paths, compared with 175 for the initial-path-only policy (left). When each policy refined its own path, their median endpoint errors diverged (right). Shading shows the middle 50% of errors.</figcaption>
+        </figure>
+
+        <div class="short">
+          <p>In Isaac Sim, training on intermediate paths raised goal reaching from <strong>73.7% to 89.0%</strong>, a gain of 15.3 percentage points. Both policies trained for 57,500 optimizer steps and made 14 updates per plan.</p>
+          <table class="ablation">
+            <caption><a href="https://arxiv.org/html/2612.11564v1#S5.SS6.p2.fig1">Table IV.</a> Aggregation in Isaac Sim · 100 trials per scene per policy</caption>
+            <thead><tr><th scope="col">Training paths</th><th scope="col">Goal reached</th><th scope="col">Collision</th><th scope="col">Clearance</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Initial paths only</th><td>73.7%</td><td>9.1%</td><td>1.06 m</td></tr>
+              <tr class="ours"><th scope="row">GEAR-Nav</th><td>89.0%</td><td>9.3%</td><td>1.05 m</td></tr>
+            </tbody>
+          </table>
+          <p class="table-note">Both ablations report means over the three simulated scenes. Goal reaching and collisions are counted separately. Clearance is the mean minimum obstacle distance on collision-free trials.</p>
+
+          <h3>Which energy terms matter?</h3>
+          <table class="ablation">
+            <caption><a href="https://arxiv.org/html/2612.11564v1#S5.SS5.p2.fig1">Table III.</a> One term removed at a time · three Isaac Sim scenes</caption>
+            <thead><tr><th scope="col">Training energy</th><th scope="col">Goal reached</th><th scope="col">Collision</th><th scope="col">Clearance</th></tr></thead>
+            <tbody>
+              <tr class="ours"><th scope="row">Full energy</th><td>89.0%</td><td>9.3%</td><td>1.05 m</td></tr>
+              <tr><th scope="row">Without footprint clearance</th><td>89.7%</td><td>12.0%</td><td>0.96 m</td></tr>
+              <tr><th scope="row">Without goal progress</th><td>68.7%</td><td>8.0%</td><td>1.09 m</td></tr>
+              <tr><th scope="row">Without retreat penalty</th><td>81.7%</td><td>10.3%</td><td>1.03 m</td></tr>
+              <tr><th scope="row">Without near-field heading</th><td>84.7%</td><td>11.7%</td><td>1.01 m</td></tr>
+              <tr><th scope="row">Without smoothness</th><td>84.7%</td><td>12.7%</td><td>1.00 m</td></tr>
+            </tbody>
+          </table>
+          <p>Removing the goal-progress term caused the largest drop in goal reaching. Without footprint clearance, the robot still reached 89.7% of goals, but collisions rose from 9.3% to 12.0%.</p>
+
+          <h3>Held-out video</h3>
+          <p>Across 300 frame–goal pairs from eight unseen videos, the median endpoint error was 8.87 m before refinement. After 14 updates it was <strong>1.26 m</strong> for GEAR-Nav and 5.40 m for the policy trained only on initial paths.</p>
+          <table class="measured">
+            <caption><a href="https://arxiv.org/pdf/2612.11564#page=8">Figure 7b.</a> Median endpoint distance to the goal</caption>
+            <thead><tr><th scope="col">Updates</th><th scope="col">Initial paths only</th><th scope="col">GEAR-Nav</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0</th><td>8.87 m</td><td>8.87 m</td></tr>
+              <tr><th scope="row">1</th><td>7.68 m</td><td>7.66 m</td></tr>
+              <tr><th scope="row">4</th><td>6.02 m</td><td>4.71 m</td></tr>
+              <tr><th scope="row">8</th><td>5.54 m</td><td>2.77 m</td></tr>
+              <tr><th scope="row">14</th><td>5.40 m</td><td>1.26 m</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap benchmarks" aria-labelledby="physical">
+      <h2 id="physical">Real-world results</h2>
+      <p class="short">GEAR-Nav succeeded in <strong>52/60 trials (86.7%)</strong> and VEGA in <strong>54/60 (90.0%)</strong>. On collision-free trials, GEAR-Nav kept more distance from obstacles in all three scenes. Its mean minimum clearance exceeded VEGA’s by 6.7 cm on average across scenes.</p>
+      <div class="benchmark">
+        <table aria-describedby="real-metrics">
+          <caption><a href="https://arxiv.org/html/2612.11564v1#S5.F4">Table I.</a> Vision 60 · 20 trials per scene per policy</caption>
+          <thead>
+            <tr><th scope="col" rowspan="2">Policy</th><th scope="colgroup" colspan="3">Person in orange</th><th scope="colgroup" colspan="3">Blue chair</th><th scope="colgroup" colspan="3">Scooter</th><th scope="col" rowspan="2">Successes</th></tr>
+            <tr><th scope="col">S</th><th scope="col">C</th><th scope="col">Cl (m)</th><th scope="col">S</th><th scope="col">C</th><th scope="col">Cl (m)</th><th scope="col">S</th><th scope="col">C</th><th scope="col">Cl (m)</th></tr>
+          </thead>
+          <tbody>
+            <tr class="ours"><th scope="row">GEAR-Nav</th><td>80%</td><td>20%</td><td>0.97</td><td>80%</td><td>0%</td><td>0.61</td><td>100%</td><td>0%</td><td>1.05</td><td>52/60</td></tr>
+            <tr><th scope="row">VEGA</th><td>95%</td><td>5%</td><td>0.93</td><td>75%</td><td>25%</td><td>0.56</td><td>100%</td><td>0%</td><td>0.94</td><td>54/60</td></tr>
+            <tr><th scope="row">OmniVLA</th><td>15%</td><td>85%</td><td>0.35</td><td>0%</td><td>65%</td><td>0.32</td><td>0%</td><td>50%</td><td>0.44</td><td>3/60</td></tr>
+            <tr><th scope="row">NaVILA</th><td>0%</td><td>100%</td><td>N/A</td><td>0%</td><td>80%</td><td>0.35</td><td>0%</td><td>45%</td><td>0.31</td><td>0/60</td></tr>
+            <tr><th scope="row">TIC-VLA</th><td>0%</td><td>100%</td><td>N/A</td><td>10%</td><td>85%</td><td>0.37</td><td>0%</td><td>100%</td><td>N/A</td><td>2/60</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note" id="real-metrics"><b>S</b> is success within 0.5 m of the target without contact or safety intervention. <b>C</b> counts both collisions and interventions. <b>Cl</b> averages the minimum obstacle distance on each collision-free trial. N/A means no trial was collision-free.</p>
+    </section>
+
+    <section class="band" aria-labelledby="simulation">
+      <div class="wrap benchmarks">
+        <h2 id="simulation">Isaac Sim</h2>
+        <figure>
+          <a class="enlarge" href="assets/figures/gear_isaacsim.png">
+            <picture>
+              <source type="image/webp" srcset="assets/figures/gear_isaacsim.webp">
+              <img src="assets/figures/gear_isaacsim.png" width="1532" height="350" loading="lazy" alt="Three simulation stills show a robot facing a person in a hospital lobby, a hospital corridor with crossing pedestrians, and a warehouse aisle.">
+            </picture>
+          </a>
+          <figcaption><a href="https://arxiv.org/html/2612.11564v1#S5.F5">Figure 5.</a> A star marks the target person in each environment. The simulator supplied the person’s coordinates in the robot’s frame at each request.</figcaption>
+        </figure>
+        <p class="short">GEAR-Nav reached the goal in <strong>267/300 trials (89.0%)</strong>. It reached the goal without a collision in <strong>246/300 (82.0%)</strong>, including 87 trials in the lobby, 80 in the corridor and 79 in the warehouse.</p>
+        <div class="benchmark">
+          <table aria-describedby="sim-metrics">
+            <caption><a href="https://arxiv.org/html/2612.11564v1#S5.F5">Table II.</a> Isaac Sim · 100 trials per scene per policy</caption>
+            <thead>
+              <tr><th scope="col" rowspan="2">Policy</th><th scope="colgroup" colspan="3">Hospital lobby</th><th scope="colgroup" colspan="3">Hospital corridor</th><th scope="colgroup" colspan="3">Warehouse</th><th scope="col" rowspan="2">Goals reached</th></tr>
+              <tr><th scope="col">S</th><th scope="col">C</th><th scope="col">Cl (m)</th><th scope="col">S</th><th scope="col">C</th><th scope="col">Cl (m)</th><th scope="col">S</th><th scope="col">C</th><th scope="col">Cl (m)</th></tr>
+            </thead>
+            <tbody>
+              <tr class="ours"><th scope="row">GEAR-Nav</th><td>92%</td><td>6%</td><td>0.89</td><td>89%</td><td>10%</td><td>0.56</td><td>86%</td><td>12%</td><td>1.71</td><td>267/300</td></tr>
+              <tr><th scope="row">VEGA</th><td>100%</td><td>0%</td><td>0.85</td><td>90%</td><td>10%</td><td>0.49</td><td>100%</td><td>0%</td><td>1.06</td><td>290/300</td></tr>
+              <tr><th scope="row">OmniVLA</th><td>42%</td><td>58%</td><td>0.04</td><td>6%</td><td>96%</td><td>0.00</td><td>4%</td><td>16%</td><td>0.13</td><td>52/300</td></tr>
+              <tr><th scope="row">NaVILA</th><td>80%</td><td>0%</td><td>0.84</td><td>90%</td><td>2%</td><td>0.53</td><td>0%</td><td>0%</td><td>1.52</td><td>170/300</td></tr>
+              <tr><th scope="row">TIC-VLA</th><td>18%</td><td>50%</td><td>0.45</td><td>90%</td><td>4%</td><td>0.48</td><td>74%</td><td>6%</td><td>0.61</td><td>182/300</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note" id="sim-metrics"><b>S</b> is the goal-reaching rate and <b>C</b> is the collision rate. A trial can count toward both. <b>Cl</b> is mean minimum obstacle clearance in meters on collision-free trials.</p>
+      </div>
+    </section>
+
+    <section class="wrap citation" id="bibtex" aria-labelledby="bibtex-title">
+      <div class="citation-heading">
+        <h2 id="bibtex-title">BibTeX</h2>
+        <span role="status" id="copy-status"></span>
+        <button type="button" class="small-control" id="copy" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></svg>Copy
+        </button>
+      </div>
+      <pre><code id="citation">@misc{abeysinghe2026gearnav,
+  title = {{GEAR-Nav}: Geometric Energy-Guided Aggregation and Refinement for Vision-Language Navigation},
+  author = {Yohan Abeysinghe and Gershom Seneviratne and Jianyu An and Dinesh Manocha},
+  year = {2026},
+  eprint = {2612.11564},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.11564}
+}</code></pre>
+    </section>
+  </main>
+
+  <dialog id="viewer" aria-label="Enlarged figure">
+    <form method="dialog"><button type="button" class="small-control" id="zoom">Actual size</button><button class="small-control" autofocus>Close</button></form>
+    <div class="viewport" tabindex="0" role="region" aria-label="Figure detail"><img alt=""></div>
+  </dialog>
+</body>
+</html>
