@@ -24,7 +24,7 @@ nav_order: 2
     <h3>Mohamed bin Zayed University of Artificial Intelligence</h3>
     <p class="role">Research Associate</p>
     <span class="experience-date">July 2024–July 2025 · Abu Dhabi, UAE</span>
-    <p>Worked with <a href="https://salman-h-khan.github.io/">Dr. Salman Khan</a> and <a href="https://www.weizmann.ac.il/pages/people/2327">Prof. Yinon Rudich</a> on learning for environmental forecasting and audio-visual reasoning.</p>
+    <p>Worked with <a href="https://salman-h-khan.github.io/">Prof. Salman Khan</a> and <a href="https://www.weizmann.ac.il/pages/people/2327">Prof. Yinon Rudich</a> on learning for environmental forecasting and audio-visual reasoning.</p>
   </div>
 </div>
 
