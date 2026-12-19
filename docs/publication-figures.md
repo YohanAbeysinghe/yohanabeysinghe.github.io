@@ -1,9 +1,10 @@
 # Publication figures
 
-The Publications page uses figures from the corresponding papers and project pages. The downloaded PNGs retain the complete figure; large images are reduced to a maximum dimension of 1,000 pixels for the publication thumbnails. Clicking a thumbnail opens the local figure.
+The Publications page uses figures from the corresponding papers and project pages. Downloaded PNGs retain the complete figure and are reduced to a maximum dimension of 1,000 pixels for publication thumbnails; existing project assets can also be reused. Clicking a thumbnail opens the local figure.
 
 | Paper   | Local asset                       | Original source                                                                                                                                                                     |
 | ------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Seeing or Remembering? | `cove/assets/sweater-recoloring.png` | [Sweater recoloring example](https://yohanabeysinghe.github.io/cove/assets/sweater-recoloring.png) from the CoVE project page |
 | GEAR-Nav | `images/publications/gearnav.png` | [Figure 2: waypoint correction and dataset aggregation](https://arxiv.org/html/2612.11564v1/gear_pipeline.png) from the arXiv paper |
 | VEGA    | `images/publications/vega.png`    | [Real-world navigation comparison](https://yohanabeysinghe.github.io/vega_website/static/images/vega/vega_comps.png) from the project page                                          |
 | SynCast | `images/publications/syncast.png` | [Figure 2](https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs44407-026-00076-3/MediaObjects/44407_2026_76_Fig2_HTML.png) from the npj Clean Air article |
