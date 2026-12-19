@@ -45,7 +45,7 @@
     <figcaption>The semantic evaluation contains <strong>1,609 question–answer pairs</strong>: 1,001 text replacements, 144 object removals, 185 recolorings, 179 object additions and 100 material changes. TempCompass adds 288 segment-reordering pairs, bringing the answer-changing set to 1,897. The paper also reports temporal grounding and answer-option rotation controls.</figcaption></figure></div>
   </section>
   <section id="demos"><h2 class="section-title">Qualitative Results of CoVE</h2>
-    <div class="band"><div class="column examples"><p class="example-intro">These are the five illustrative edits in <a href="assets/seeing-or-remembering.pdf#page=8">Figure 4 of the paper</a>, in row order. The authors used image generation to edit reference frames for these comparisons.</p>
+    <div class="band"><div class="column examples"><p class="example-intro">These are the five illustrative edits in <a href="assets/seeing-or-remembering.pdf#page=8">Figure 4 of the paper</a>, in row order. The sign uses the archived video edit. For the other four demos, we used the paper’s edited frames as references and reconstructed the edits on every frame of the original footage.</p>
   <article class="example" id="example-sign">
     <h3>Example 1 &middot; Text replacement</h3>
     <p class="question">What location is printed on the sign?</p>
@@ -61,9 +61,9 @@
     <p class="question">What color is the beanie?</p>
     <figure>
       <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
-      <video controls muted playsinline preload="none" poster="assets/fig4-beanie.jpg" src="assets/fig4-beanie.mp4" aria-label="Object recoloring. Original on the left: Dark blue. Edited on the right: Yellow."><a href="assets/fig4-beanie.mp4">Download the comparison video</a></video>
+      <video controls muted playsinline preload="none" poster="assets/fig4-beanie.jpg?v=full-rate-1" src="assets/fig4-beanie.mp4?v=full-rate-1" aria-label="Object recoloring. Original on the left: Dark blue. Edited on the right: Yellow."><a href="assets/fig4-beanie.mp4?v=full-rate-1">Download the comparison video</a></video>
       <div class="answers"><span><span class="sr-only">Original answer: </span>Dark blue</span><span><span class="sr-only">Edited answer: </span>Yellow</span></div>
-      <figcaption><strong>Video-MME-v2.</strong> The beanie stays yellow as the man turns his head. This archived clip plays at its native one frame per second.</figcaption>
+      <figcaption><strong>Video-MME-v2.</strong> The man turns his head while the edited beanie stays yellow. Both views follow the source at 24 frames per second.</figcaption>
     </figure>
   </article>
   <article class="example" id="example-blue-cubes">
@@ -71,9 +71,9 @@
     <p class="question">How many stationary blue objects are there?</p>
     <figure>
       <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
-      <video controls muted playsinline preload="none" poster="assets/fig4-blue-cubes.jpg" src="assets/fig4-blue-cubes.mp4" aria-label="Object addition. Original on the left: 1. Edited on the right: 2."><a href="assets/fig4-blue-cubes.mp4">Download the comparison video</a></video>
+      <video controls muted playsinline preload="none" poster="assets/fig4-blue-cubes.jpg?v=full-rate-1" src="assets/fig4-blue-cubes.mp4?v=full-rate-1" aria-label="Object addition. Original on the left: 1. Edited on the right: 2."><a href="assets/fig4-blue-cubes.mp4?v=full-rate-1">Download the comparison video</a></video>
       <div class="answers"><span><span class="sr-only">Original answer: </span>1</span><span><span class="sr-only">Edited answer: </span>2</span></div>
-      <figcaption><strong>MVBench / CLEVRER.</strong> A second stationary blue cube appears at the upper right. The sequence shows five paired frames sampled from the source video.</figcaption>
+      <figcaption><strong>MVBench / CLEVRER.</strong> The extra blue cube stays fixed at the upper right as the other objects move. Both views show all 128 source frames at 25 frames per second.</figcaption>
     </figure>
   </article>
   <article class="example" id="example-red-cups">
@@ -81,9 +81,9 @@
     <p class="question">How many red cups are on the table?</p>
     <figure>
       <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
-      <video controls muted playsinline preload="none" poster="assets/fig4-red-cups.jpg" src="assets/fig4-red-cups.mp4" aria-label="Object removal. Original on the left: 3. Edited on the right: 2."><a href="assets/fig4-red-cups.mp4">Download the comparison video</a></video>
+      <video controls muted playsinline preload="none" poster="assets/fig4-red-cups.jpg?v=full-rate-1" src="assets/fig4-red-cups.mp4?v=full-rate-1" aria-label="Object removal. Original on the left: 3. Edited on the right: 2."><a href="assets/fig4-red-cups.mp4?v=full-rate-1">Download the comparison video</a></video>
       <div class="answers"><span><span class="sr-only">Original answer: </span>3</span><span><span class="sr-only">Edited answer: </span>2</span></div>
-      <figcaption><strong>Video-MME-v2.</strong> The upper red cup disappears. Five sampled frames show the remaining two cups as the hands enter the scene.</figcaption>
+      <figcaption><strong>Video-MME-v2.</strong> The upper red cup is removed as the hands move across the table. Both views follow the source at 30 frames per second.</figcaption>
     </figure>
   </article>
   <article class="example" id="example-flowerpot">
@@ -91,9 +91,9 @@
     <p class="question">What material is the flowerpot made of?</p>
     <figure>
       <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
-      <video controls muted playsinline preload="none" poster="assets/fig4-flowerpot.jpg" src="assets/fig4-flowerpot.mp4" aria-label="Material change. Original on the left: Terracotta. Edited on the right: Stainless steel."><a href="assets/fig4-flowerpot.mp4">Download the comparison video</a></video>
+      <video controls muted playsinline preload="none" poster="assets/fig4-flowerpot.jpg?v=full-rate-1" src="assets/fig4-flowerpot.mp4?v=full-rate-1" aria-label="Material change. Original on the left: Terracotta. Edited on the right: Stainless steel."><a href="assets/fig4-flowerpot.mp4?v=full-rate-1">Download the comparison video</a></video>
       <div class="answers"><span><span class="sr-only">Original answer: </span>Terracotta</span><span><span class="sr-only">Edited answer: </span>Stainless steel</span></div>
-      <figcaption><strong>Video-MME-v2.</strong> The pot changes from terracotta to stainless steel. Five sampled frames span the watering scene and the later “50 Day” view.</figcaption>
+      <figcaption><strong>Video-MME-v2.</strong> The pot changes from terracotta to stainless steel. The demo cuts from watering to a later excerpt of the original time-lapse showing growth through day 50. Both play at the source rate of 29.97 frames per second.</figcaption>
     </figure>
   </article></div></div>
   </section>
