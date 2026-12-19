@@ -14,19 +14,18 @@
   <link rel="canonical" href="https://yohanabeysinghe.github.io/cove/">
   <link rel="icon" href="assets/mark.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans%7CNoto+Sans&amp;display=swap">
-  <link rel="stylesheet" href="site.css?v=3">
-  <script src="site.js?v=2" defer></script>
+  <link rel="stylesheet" href="site.css?v=4">
+  <script src="site.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to project</a>
 <header class="masthead">
   <h1>Seeing or Remembering? Counterfactual Video Edits Reveal the Effects of Data Contamination on <span class="keep">Video-LLMs</span></h1>
-  <p class="authors"><span><a href="https://yohanabeysinghe.github.io/">Yohan Abeysinghe</a><sup>1</sup></span>, <span><a href="https://rishieraj.github.io/">Rishie Raj</a><sup>1</sup></span>, <span><a href="https://schowdhury671.github.io/">Sanjoy Chowdhury</a><sup>1</sup></span>, <span><a href="https://shramanpramanick.github.io/">Shraman Pramanick</a><sup>2</sup></span>, <span><a href="https://www.cs.umd.edu/people/dmanocha/">Dinesh Manocha</a><sup>1</sup></span></p>
-  <p class="affiliations"><span><sup>1</sup>University of Maryland, College Park</span>, <span><sup>2</sup>Adobe Systems</span></p>
+  <p class="authors"><span><a href="https://yohanabeysinghe.github.io/">Yohan Abeysinghe</a><sup>1</sup>,</span> <span><a href="https://rishieraj.github.io/">Rishie Raj</a><sup>1</sup>,</span> <span><a href="https://schowdhury671.github.io/">Sanjoy Chowdhury</a><sup>1</sup>,</span> <span><a href="https://shramanpramanick.github.io/">Shraman Pramanick</a><sup>2</sup>,</span> <span><a href="https://www.cs.umd.edu/people/dmanocha/">Dinesh Manocha</a><sup>1</sup></span></p>
+  <p class="affiliations"><span><sup>1</sup>University of Maryland, College Park,</span> <span><sup>2</sup>Adobe Systems</span></p>
   <nav aria-label="Project resources">
     <a href="assets/seeing-or-remembering.pdf"><span class="symbol paper-icon" aria-hidden="true"></span>Paper</a>
     <a href="#demos"><span class="symbol play-icon" aria-hidden="true"></span>Videos</a>
-    <a href="#dataset"><span class="symbol data-icon" aria-hidden="true"></span>Dataset</a>
     <a href="https://github.com/YohanAbeysinghe/seeing-or-remembering"><span class="symbol code-icon" aria-hidden="true">&lt;/&gt;</span>Code</a>
   </nav>
 </header>
@@ -47,53 +46,73 @@
   <section id="demos"><h2 class="section-title">Qualitative Results of CoVE</h2>
     <div class="band"><div class="column examples"><p class="example-intro">These are the five illustrative edits in <a href="assets/seeing-or-remembering.pdf#page=8">Figure 4 of the paper</a>, in row order. The sign uses the archived video edit. For the other four demos, we used the paper’s edited frames as references and reconstructed the edits on every frame of the original footage.</p>
   <article class="example" id="example-sign">
-    <h3>Example 1 &middot; Text replacement</h3>
-    <p class="question">What location is printed on the sign?</p>
+    <h3>Example 1</h3>
     <figure>
-      <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
-      <video controls muted playsinline preload="none" poster="assets/fig4-sign.jpg" src="assets/fig4-sign.mp4" aria-label="Text replacement. Original on the left: Oslob. Edited on the right: Cebu."><a href="assets/fig4-sign.mp4">Download the comparison video</a></video>
-      <div class="answers"><span><span class="sr-only">Original answer: </span>Oslob</span><span><span class="sr-only">Edited answer: </span>Cebu</span></div>
-      <figcaption><strong>ViTeX-Bench.</strong> On the whale shark sign, “in Oslob” becomes “in Cebu.”</figcaption>
+      <div class="comparison">
+        <p class="question">What location is printed on the sign?</p>
+        <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
+        <div class="player">
+          <video width="1920" height="540" controls muted playsinline preload="none" poster="assets/fig4-sign.jpg" src="assets/fig4-sign.mp4" aria-label="Text replacement. Original on the left: Oslob. Edited on the right: Cebu."><a href="assets/fig4-sign.mp4">Download the comparison video</a></video>
+        </div>
+        <div class="answers"><span><span class="sr-only">Original answer: </span>Oslob</span><span><span class="sr-only">Edited answer: </span>Cebu</span></div>
+      </div>
+      <figcaption><strong>Text replacement · ViTeX-Bench.</strong> On the whale shark sign, “in Oslob” becomes “in Cebu.”</figcaption>
     </figure>
   </article>
   <article class="example" id="example-beanie">
-    <h3>Example 2 &middot; Object recoloring</h3>
-    <p class="question">What color is the beanie?</p>
+    <h3>Example 2</h3>
     <figure>
-      <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
-      <video controls muted playsinline preload="none" poster="assets/fig4-beanie.jpg?v=full-rate-1" src="assets/fig4-beanie.mp4?v=full-rate-1" aria-label="Object recoloring. Original on the left: Dark blue. Edited on the right: Yellow."><a href="assets/fig4-beanie.mp4?v=full-rate-1">Download the comparison video</a></video>
-      <div class="answers"><span><span class="sr-only">Original answer: </span>Dark blue</span><span><span class="sr-only">Edited answer: </span>Yellow</span></div>
-      <figcaption><strong>Video-MME-v2.</strong> The man turns his head while the edited beanie stays yellow. Both views follow the source at 24 frames per second.</figcaption>
+      <div class="comparison">
+        <p class="question">What color is the beanie?</p>
+        <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
+        <div class="player">
+          <video width="1280" height="480" controls muted playsinline preload="none" poster="assets/fig4-beanie.jpg?v=full-rate-1" src="assets/fig4-beanie.mp4?v=full-rate-1" aria-label="Object recoloring. Original on the left: Dark blue. Edited on the right: Yellow."><a href="assets/fig4-beanie.mp4?v=full-rate-1">Download the comparison video</a></video>
+        </div>
+        <div class="answers"><span><span class="sr-only">Original answer: </span>Dark blue</span><span><span class="sr-only">Edited answer: </span>Yellow</span></div>
+      </div>
+      <figcaption><strong>Object recoloring · Video-MME-v2.</strong> The man turns his head while the edited beanie stays yellow. Both views follow the source at 24 frames per second.</figcaption>
     </figure>
   </article>
   <article class="example" id="example-blue-cubes">
-    <h3>Example 3 &middot; Object addition</h3>
-    <p class="question">How many stationary blue objects are there?</p>
+    <h3>Example 3</h3>
     <figure>
-      <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
-      <video controls muted playsinline preload="none" poster="assets/fig4-blue-cubes.jpg?v=full-rate-1" src="assets/fig4-blue-cubes.mp4?v=full-rate-1" aria-label="Object addition. Original on the left: 1. Edited on the right: 2."><a href="assets/fig4-blue-cubes.mp4?v=full-rate-1">Download the comparison video</a></video>
-      <div class="answers"><span><span class="sr-only">Original answer: </span>1</span><span><span class="sr-only">Edited answer: </span>2</span></div>
-      <figcaption><strong>MVBench / CLEVRER.</strong> The extra blue cube stays fixed at the upper right as the other objects move. Both views show all 128 source frames at 25 frames per second.</figcaption>
+      <div class="comparison">
+        <p class="question">How many stationary blue objects are there?</p>
+        <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
+        <div class="player">
+          <video width="960" height="320" controls muted playsinline preload="none" poster="assets/fig4-blue-cubes.jpg?v=full-rate-1" src="assets/fig4-blue-cubes.mp4?v=full-rate-1" aria-label="Object addition. Original on the left: 1. Edited on the right: 2."><a href="assets/fig4-blue-cubes.mp4?v=full-rate-1">Download the comparison video</a></video>
+        </div>
+        <div class="answers"><span><span class="sr-only">Original answer: </span>1</span><span><span class="sr-only">Edited answer: </span>2</span></div>
+      </div>
+      <figcaption><strong>Object addition · MVBench / CLEVRER.</strong> The extra blue cube stays fixed at the upper right as the other objects move. Both views show all 128 source frames at 25 frames per second.</figcaption>
     </figure>
   </article>
   <article class="example" id="example-red-cups">
-    <h3>Example 4 &middot; Object removal</h3>
-    <p class="question">How many red cups are on the table?</p>
+    <h3>Example 4</h3>
     <figure>
-      <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
-      <video controls muted playsinline preload="none" poster="assets/fig4-red-cups.jpg?v=full-rate-1" src="assets/fig4-red-cups.mp4?v=full-rate-1" aria-label="Object removal. Original on the left: 3. Edited on the right: 2."><a href="assets/fig4-red-cups.mp4?v=full-rate-1">Download the comparison video</a></video>
-      <div class="answers"><span><span class="sr-only">Original answer: </span>3</span><span><span class="sr-only">Edited answer: </span>2</span></div>
-      <figcaption><strong>Video-MME-v2.</strong> The upper red cup is removed as the hands move across the table. Both views follow the source at 30 frames per second.</figcaption>
+      <div class="comparison">
+        <p class="question">How many red cups are on the table?</p>
+        <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
+        <div class="player">
+          <video width="1344" height="384" controls muted playsinline preload="none" poster="assets/fig4-red-cups.jpg?v=full-rate-1" src="assets/fig4-red-cups.mp4?v=full-rate-1" aria-label="Object removal. Original on the left: 3. Edited on the right: 2."><a href="assets/fig4-red-cups.mp4?v=full-rate-1">Download the comparison video</a></video>
+        </div>
+        <div class="answers"><span><span class="sr-only">Original answer: </span>3</span><span><span class="sr-only">Edited answer: </span>2</span></div>
+      </div>
+      <figcaption><strong>Object removal · Video-MME-v2.</strong> The upper red cup is removed as the hands move across the table. Both views follow the source at 30 frames per second.</figcaption>
     </figure>
   </article>
   <article class="example" id="example-flowerpot">
-    <h3>Example 5 &middot; Material change</h3>
-    <p class="question">What material is the flowerpot made of?</p>
+    <h3>Example 5</h3>
     <figure>
-      <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
-      <video controls muted playsinline preload="none" poster="assets/fig4-flowerpot.jpg?v=full-rate-1" src="assets/fig4-flowerpot.mp4?v=full-rate-1" aria-label="Material change. Original on the left: Terracotta. Edited on the right: Stainless steel."><a href="assets/fig4-flowerpot.mp4?v=full-rate-1">Download the comparison video</a></video>
-      <div class="answers"><span><span class="sr-only">Original answer: </span>Terracotta</span><span><span class="sr-only">Edited answer: </span>Stainless steel</span></div>
-      <figcaption><strong>Video-MME-v2.</strong> The pot changes from terracotta to stainless steel. The demo cuts from watering to a later excerpt of the original time-lapse showing growth through day 50. Both play at the source rate of 29.97 frames per second.</figcaption>
+      <div class="comparison">
+        <p class="question">What material is the flowerpot made of?</p>
+        <div class="pair-labels" aria-hidden="true"><span>Original video</span><span>Edited video</span></div>
+        <div class="player">
+          <video width="1344" height="384" controls muted playsinline preload="none" poster="assets/fig4-flowerpot.jpg?v=full-rate-1" src="assets/fig4-flowerpot.mp4?v=full-rate-1" aria-label="Material change. Original on the left: Terracotta. Edited on the right: Stainless steel."><a href="assets/fig4-flowerpot.mp4?v=full-rate-1">Download the comparison video</a></video>
+        </div>
+        <div class="answers"><span><span class="sr-only">Original answer: </span>Terracotta</span><span><span class="sr-only">Edited answer: </span>Stainless steel</span></div>
+      </div>
+      <figcaption><strong>Material change · Video-MME-v2.</strong> The pot changes from terracotta to stainless steel. The demo cuts from watering to a later excerpt of the original time-lapse showing growth through day 50. Both play at the source rate of 29.97 frames per second.</figcaption>
     </figure>
   </article></div></div>
   </section>
